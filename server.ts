@@ -12,6 +12,8 @@ import fs from 'fs';
 // Only the two token-verifying routes ever touch Firebase Admin, and only
 // when a request actually arrives.
 import firebaseConfigJson from './firebase-applet-config.json';
+import { registerGrowthPageRoutes } from './growthPagesServer';
+import { collectionPages, guidePages } from './src/data/growthPages';
 
 let firebaseConfig: any = null;
 try {
@@ -220,7 +222,8 @@ export const app = express();
           "https://apis.google.com", 
           "https://www.gstatic.com",
           "https://*.firebaseapp.com",
-          "https://www.google.com"
+          "https://www.google.com",
+          "https://www.googletagmanager.com"
         ],
         styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
         imgSrc: ["'self'", "data:", "blob:", "*"], // allow external product images
@@ -233,7 +236,9 @@ export const app = express();
           "http://localhost:*", // Vite HMR
           "https://identitytoolkit.googleapis.com",
           "https://securetoken.googleapis.com",
-          "https://*.firebaseapp.com"
+          "https://*.firebaseapp.com",
+          "https://www.google-analytics.com",
+          "https://analytics.google.com"
         ],
         fontSrc: ["'self'", "data:", "https://fonts.gstatic.com"],
         frameSrc: ["'self'", "https://*.firebaseapp.com", "https://accounts.google.com",
@@ -603,6 +608,12 @@ Return ONLY valid JSON. Do not include extra conversational text.`;
     }
   });
 
+  // Server-rendered growth landing pages. These are the shareable/searchable
+  // surfaces for Pinterest, WhatsApp, Telegram and search; React product
+  // pages remain the catalogue experience. Registered before robots/sitemap
+  // so the routes are explicit and cannot fall through to the SPA shell.
+  registerGrowthPageRoutes(app, getFeedDb);
+
   // Production Robots.txt endpoint
   app.get('/robots.txt', (req, res) => {
     const proto = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
@@ -619,6 +630,12 @@ Allow: /category/
 Allow: /product/
 Allow: /deals
 Allow: /categories
+Allow: /blog
+Allow: /guides
+Allow: /guides/
+Allow: /collections
+Allow: /collections/
+Allow: /faq
 Allow: /about
 Allow: /contact
 Allow: /privacy
@@ -680,6 +697,10 @@ Sitemap: ${sitemapUrl}
         { loc: `${baseUrl}/products`, priority: '0.9', changefreq: 'daily', lastmod: now },
         { loc: `${baseUrl}/deals`, priority: '0.9', changefreq: 'daily', lastmod: now },
         { loc: `${baseUrl}/categories`, priority: '0.8', changefreq: 'weekly', lastmod: now },
+        { loc: `${baseUrl}/blog`, priority: '0.8', changefreq: 'weekly', lastmod: now },
+        { loc: `${baseUrl}/guides`, priority: '0.8', changefreq: 'weekly', lastmod: now },
+        { loc: `${baseUrl}/collections`, priority: '0.9', changefreq: 'daily', lastmod: now },
+        { loc: `${baseUrl}/faq`, priority: '0.5', changefreq: 'monthly', lastmod: now },
         { loc: `${baseUrl}/about`, priority: '0.5', changefreq: 'monthly', lastmod: now },
         { loc: `${baseUrl}/contact`, priority: '0.5', changefreq: 'monthly', lastmod: now },
         { loc: `${baseUrl}/privacy`, priority: '0.3', changefreq: 'monthly', lastmod: now },
@@ -705,7 +726,22 @@ Sitemap: ${sitemapUrl}
         changefreq: 'weekly',
       }));
 
-      const allUrls = [...staticUrls, ...categoryUrls, ...productUrls];
+      const growthUrls = [
+        ...collectionPages.map((collection) => ({
+          loc: `${baseUrl}/collections/${collection.slug}`,
+          priority: '0.9',
+          changefreq: 'daily',
+          lastmod: now,
+        })),
+        ...guidePages.map((guide) => ({
+          loc: `${baseUrl}/guides/${guide.slug}`,
+          priority: '0.8',
+          changefreq: 'weekly',
+          lastmod: now,
+        })),
+      ];
+
+      const allUrls = [...staticUrls, ...growthUrls, ...categoryUrls, ...productUrls];
 
       const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
