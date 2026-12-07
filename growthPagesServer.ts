@@ -110,8 +110,41 @@ function pageShell(options: {
     @media(max-width:820px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}}
     @media(max-width:540px){.grid{grid-template-columns:1fr}main{padding-top:30px}.navlinks{gap:12px}}
   </style>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');</script>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var utm = {};
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+          var value = params.get(key);
+          if (value) utm[key] = value.trim().slice(0, 100);
+        });
+        if (Object.keys(utm).length) {
+          utm.capturedAt = new Date().toISOString();
+          window.sessionStorage.setItem('findora_utm_session_v1', JSON.stringify(utm));
+        }
+      } catch (e) {}
+      var internal = false;
+      try {
+        var raw = window.localStorage.getItem('findora_current_user_v1');
+        if (raw) {
+          var user = JSON.parse(raw);
+          var internalEmails = ['findorame@gmail.com', 'aryasingh2366@gmail.com', 'admin@findora.com', 'editor@findora.com', 'jarvis-test-shopper@findora.in'];
+          internal = user.role === 'admin' || user.role === 'editor' || internalEmails.indexOf(String(user.email || '').toLowerCase().trim()) !== -1;
+        }
+      } catch (e) {}
+      if (!internal) {
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', '${GA_MEASUREMENT_ID}');
+        var script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+        document.head.appendChild(script);
+      }
+    })();
+  </script>
 </head>
 <body>
   <header><div class="wrap nav"><a class="brand" href="/">FINDORA</a><nav class="navlinks" aria-label="Main navigation"><a href="/collections">Collections</a><a href="/blog">Buying guides</a><a href="/deals">Deals</a><a href="/categories">Categories</a><a href="/products">All products</a></nav></div></header>
@@ -336,7 +369,7 @@ function renderCollection(
   const productCards = products.length
     ? `<div class="grid">${products
         .map((product) => {
-          const productPath = `/product/${product.slug}?utm_source=findora_collection&utm_medium=internal&utm_campaign=${collection.slug}`;
+          const productPath = `/product/${product.slug}`;
           return `
             <a class="card" href="${escapeHtml(productPath)}">
               <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
