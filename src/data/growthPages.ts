@@ -1,0 +1,678 @@
+export interface GuideSection {
+  heading: string;
+  body: string;
+  bullets?: string[];
+}
+
+export interface GuidePage {
+  slug: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  intro: string;
+  sections: GuideSection[];
+  faqs: Array<{ question: string; answer: string }>;
+  relatedCollections: string[];
+  relatedLinks: Array<{ label: string; path: string }>;
+}
+
+export interface CollectionPage {
+  slug: string;
+  title: string;
+  description: string;
+  eyebrow: string;
+  intro: string;
+  maxPrice: number;
+  categories: string[];
+  keywords: string[];
+  excludeKeywords: string[];
+  buyingTips: string[];
+  relatedGuides: string[];
+}
+
+export const guidePages: GuidePage[] = [
+  {
+    slug: 'college-desk-setup-under-1000',
+    title: 'College Desk Setup Under ₹1,000: What to Buy First',
+    description:
+      'A practical college desk setup checklist under ₹1,000, covering laptop height, mouse comfort, lighting, cables and storage without wasting money on decoration first.',
+    eyebrow: 'College desk setup',
+    intro:
+      'A useful desk setup is not about buying everything at once. Start with the problems you feel every day: a laptop screen that sits too low, a cramped study surface, poor light and cables that keep disappearing. This order keeps a small budget focused on comfort and daily use.',
+    sections: [
+      {
+        heading: '1. Raise the laptop before buying decoration',
+        body:
+          'A foldable laptop stand is usually the highest-value first purchase because it improves screen height and frees space below the laptop. Check the supported laptop size, whether the height is adjustable, and whether it folds flat enough for a hostel bag.',
+        bullets: [
+          'Choose aluminium or another rigid material if you carry it often.',
+          'Avoid a stand that blocks the laptop vents.',
+          'If you type for long hours, pair the stand with a separate mouse or keyboard.',
+        ],
+      },
+      {
+        heading: '2. Fix the mouse and cable situation',
+        body:
+          'A comfortable wireless mouse matters more than RGB lighting. For charging, match the cable wattage to your charger and prefer a braided cable if it will live in a college bag. A short cable looks tidy on a desk, but a longer one is safer when the plug point is far away.',
+      },
+      {
+        heading: '3. Add light where you actually study',
+        body:
+          'A desk lamp should light the notebook without shining directly into your eyes. Adjustable angle and brightness are more useful than colour-changing modes. In a shared room, a focused lamp also disturbs roommates less than the main room light.',
+      },
+      {
+        heading: '4. Use storage to protect the working area',
+        body:
+          'One pen stand, cable organiser or small desk tray can stop chargers, pens and earbuds from covering the study surface. Buy storage after you know what is cluttering the desk; otherwise the organiser becomes one more object to move around.',
+      },
+      {
+        heading: 'A sensible buying order',
+        body:
+          'Buy the laptop stand first, then the mouse, then lighting, then cable and storage upgrades. Skip decorative items until the basics are comfortable. Prices change often, so use the collection as a shortlist and confirm the current price and variant on Amazon before ordering.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can a complete desk setup really stay under ₹1,000?',
+        answer:
+          'A basic setup can, if you buy only the highest-impact items and already own a laptop charger. It will not include every accessory, and prices can move above the budget during non-sale periods.',
+      },
+      {
+        question: 'What should I buy first for a hostel desk?',
+        answer:
+          'Start with a foldable laptop stand or a comfortable mouse. Choose whichever solves the discomfort you notice most during a normal study session.',
+      },
+    ],
+    relatedCollections: ['college-desk-setup-under-1000', 'hostel-essentials-under-499'],
+    relatedLinks: [
+      { label: 'Browse computer accessories', path: '/category/computer-accessories' },
+      { label: 'See current deals', path: '/deals' },
+    ],
+  },
+  {
+    slug: 'hostel-essentials-checklist-under-499',
+    title: 'Hostel Essentials Checklist: Useful Picks Under ₹499',
+    description:
+      'A hostel essentials checklist for Indian students, focused on storage, charging, lighting, laundry and everyday room problems, with budget picks under ₹499.',
+    eyebrow: 'Hostel essentials',
+    intro:
+      'Hostel rooms reward small, multi-purpose products. The goal is not to recreate home; it is to make charging, storage, laundry, sleep and late-night study easier in a shared space. Check your hostel rules before buying electrical items such as kettles or extension boards.',
+    sections: [
+      {
+        heading: 'Charging and study basics',
+        body:
+          'A durable charging cable, a compact desk lamp and a small organiser solve daily friction. Keep one cable in your bag and one at the desk if you frequently forget chargers before class.',
+        bullets: [
+          'Match cable wattage with your charger.',
+          'Choose a lamp with adjustable angle for shared rooms.',
+          'Avoid overloaded extension boards and damaged plugs.',
+        ],
+      },
+      {
+        heading: 'Storage that works in a small room',
+        body:
+          'Storage boxes, hanging organisers and laundry bags help only when they match the space you actually have. Measure the shelf or cupboard first. Transparent or labelled storage is easier to maintain during busy weeks.',
+      },
+      {
+        heading: 'Sleep, laundry and daily comfort',
+        body:
+          'A pillow cover, laundry bag, towel, water bottle and basic bedding accessories are easy to overlook until the first week. Prefer washable materials and avoid bulky items if you travel home often.',
+      },
+      {
+        heading: 'What not to buy immediately',
+        body:
+          'Do not buy a kettle, heater, iron or large organiser before checking hostel rules and room space. Also avoid buying a full matching set just because it looks good online; replace weak items one at a time after you know your routine.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are the most useful hostel items under ₹499?',
+        answer:
+          'A charging cable, desk lamp, storage organiser, laundry bag, water bottle and basic bedding accessory usually give more daily value than decorative products.',
+      },
+      {
+        question: 'Should I buy a kettle for my hostel room?',
+        answer:
+          'Only if your hostel explicitly allows it and the electrical setup is safe. Rules vary, and confiscation or a safety issue makes a cheap kettle expensive.',
+      },
+    ],
+    relatedCollections: ['hostel-essentials-under-499', 'college-desk-setup-under-1000'],
+    relatedLinks: [
+      { label: 'Browse home and kitchen', path: '/category/home-kitchen' },
+      { label: 'Browse study and stationery', path: '/category/study-stationery' },
+    ],
+  },
+  {
+    slug: 'budget-earbuds-buying-guide-india',
+    title: 'Budget Earbuds Buying Guide: Calls, Battery and Fit',
+    description:
+      'How to choose budget earbuds in India without being misled by discount percentages, focusing on call quality, fit, battery, controls and warranty.',
+    eyebrow: 'Earbuds guide',
+    intro:
+      'Budget earbuds are easy to compare badly. A huge MRP discount does not tell you whether the microphone is clear, the buds stay in your ears, or the case battery lasts through a college day. Start with how you will use them.',
+    sections: [
+      {
+        heading: 'Calls matter more than box claims',
+        body:
+          'If you attend online classes or take calls outdoors, microphone quality and wind handling matter more than extra bass. ENC usually refers to reducing background noise from your voice during calls. ANC is different: it reduces surrounding sound for the listener. Read the exact feature name instead of assuming both are included.',
+      },
+      {
+        heading: 'Fit decides whether you keep using them',
+        body:
+          'Stem-style and in-ear designs feel different. If standard ear tips hurt, look for multiple tip sizes or a lighter design. A secure fit also improves bass because the ear tip seals properly.',
+        bullets: [
+          'Check whether extra ear tips are included.',
+          'Look at the weight of each bud if you wear them for long sessions.',
+          'Touch controls are useful only if they do not trigger accidentally.',
+        ],
+      },
+      {
+        heading: 'Battery claims need context',
+        body:
+          'Separate bud playback time from total case playback. A claim of 40 hours usually includes several case recharges. Fast charging is useful for students, but check how many minutes of playback a short charge actually provides.',
+      },
+      {
+        heading: 'Warranty and replacement support',
+        body:
+          'At budget prices, service access can matter as much as sound. Prefer brands with clear warranty terms and keep the invoice. Before ordering, confirm the colour, model generation and seller details on the Amazon page.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is ANC necessary in budget earbuds?',
+        answer:
+          'Not for everyone. If you mostly study in a quiet room, fit and call quality may matter more. ANC is more useful during travel or in noisy shared spaces.',
+      },
+      {
+        question: 'What is the difference between ENC and ANC?',
+        answer:
+          'ENC focuses on making your voice clearer to the other person on a call. ANC reduces ambient sound that you hear while listening.',
+      },
+    ],
+    relatedCollections: ['gifts-under-499', 'college-desk-setup-under-1000'],
+    relatedLinks: [
+      { label: 'Browse earbuds', path: '/category/earbuds' },
+      { label: 'Browse audio products', path: '/category/audio' },
+    ],
+  },
+  {
+    slug: 'power-bank-buying-guide-india',
+    title: 'Power Bank Buying Guide: Capacity, Watts and Safety',
+    description:
+      'Choose a power bank by usable capacity, charging watts, cable needs, safety certification and travel use, not by the biggest number on the box.',
+    eyebrow: 'Power bank guide',
+    intro:
+      'A power bank is a safety product as much as a convenience product. Capacity, output watts, cable quality and certification should be checked before the discount. The right size depends on whether you need one emergency charge or a full travel day.',
+    sections: [
+      {
+        heading: 'Capacity is not the same as phone charges',
+        body:
+          'A 10,000mAh power bank does not deliver a full 10,000mAh to your phone because voltage conversion and heat create losses. It is still a practical size for most students. Larger models add weight and take longer to recharge.',
+      },
+      {
+        heading: 'Match watts to your phone and charger',
+        body:
+          'Check both input and output wattage. Fast output helps only if your phone and cable support it. Fast input matters too; otherwise a large power bank can take many hours to refill.',
+        bullets: [
+          'Confirm USB-C or USB-A ports match your cables.',
+          'Built-in cables are convenient but can be harder to replace.',
+          'Pass-through charging is useful only if the brand explicitly supports it safely.',
+        ],
+      },
+      {
+        heading: 'Safety checks before price checks',
+        body:
+          'Look for BIS/ISI certification where applicable, overcharge and short-circuit protection, and a recognisable brand with warranty support. Avoid swollen, damaged or no-name batteries. Do not leave a power bank charging unattended overnight.',
+      },
+      {
+        heading: 'Travel and college use',
+        body:
+          'For daily college use, a slim 10,000mAh model is easier to carry. For travel, capacity matters more, but airline rules and bag weight still apply. Confirm the exact variant because similar-looking models can have different wattage.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is 10,000mAh enough for a student?',
+        answer:
+          'For most daily use, yes. It is easier to carry than a larger model and usually covers emergency charging through a college day, depending on phone battery size and usage.',
+      },
+      {
+        question: 'Why does my power bank charge my phone fewer times than expected?',
+        answer:
+          'Conversion losses, cable quality, phone usage while charging and battery health all reduce usable output compared with the printed capacity.',
+      },
+    ],
+    relatedCollections: ['hostel-essentials-under-499', 'gifts-under-499'],
+    relatedLinks: [
+      { label: 'Browse power banks', path: '/category/power-banks' },
+      { label: 'Browse chargers and cables', path: '/category/chargers-cables' },
+    ],
+  },
+  {
+    slug: 'laptop-stand-vs-cooling-pad',
+    title: 'Laptop Stand vs Cooling Pad: Which One Do You Need?',
+    description:
+      'A laptop stand improves height and airflow, while a cooling pad adds fans. Learn which problem each product solves before spending on either.',
+    eyebrow: 'Laptop comfort',
+    intro:
+      'A laptop stand and a cooling pad look similar in product photos, but they solve different problems. Buying the wrong one can leave you with better posture and the same heat, or extra fan noise and the same neck pain.',
+    sections: [
+      {
+        heading: 'Choose a stand for posture and desk space',
+        body:
+          'A stand raises the screen, improves typing angle when paired with external input devices, and can free space underneath. Foldable stands are better for hostel and library use. Check stability with your laptop size before buying.',
+      },
+      {
+        heading: 'Choose a cooling pad for sustained heat',
+        body:
+          'A cooling pad adds fans and can help when the laptop runs hot during gaming, rendering or long video calls. It usually needs USB power and may add noise. It will not fix blocked vents, dried thermal paste or a failing internal fan.',
+      },
+      {
+        heading: 'Clean the laptop first',
+        body:
+          'Dust around vents is a common cause of heat and fan noise. Keep the rear and side vents unobstructed, avoid using the laptop on a bed for heavy work, and check whether one app is causing constant CPU load.',
+        bullets: [
+          'Do not block intake vents with a soft surface.',
+          'Update drivers and BIOS only from the laptop manufacturer.',
+          'Seek service if the laptop shuts down, smells burnt or the fan rattles.',
+        ],
+      },
+      {
+        heading: 'The simple decision',
+        body:
+          'Buy a stand if your neck, wrists or desk space are the problem. Buy a cooling pad if heat remains the problem after cleaning and airflow checks. Some students need both, but buying one first makes the result easier to judge.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does a laptop stand reduce heating?',
+        answer:
+          'It can improve airflow by lifting the base, but it is not a substitute for cleaning vents or repairing a cooling problem.',
+      },
+      {
+        question: 'Are cooling pads noisy?',
+        answer:
+          'They can be. Fan size, speed settings and build quality vary, so check whether the model has adjustable speed if you study in a shared room.',
+      },
+    ],
+    relatedCollections: ['college-desk-setup-under-1000', 'hostel-essentials-under-499'],
+    relatedLinks: [
+      { label: 'Browse laptop accessories', path: '/category/laptop-accessories' },
+      { label: 'Browse computer accessories', path: '/category/computer-accessories' },
+    ],
+  },
+  {
+    slug: 'how-to-spot-fake-amazon-discounts',
+    title: 'How to Spot a Fake Amazon Discount Before You Buy',
+    description:
+      'Learn how MRP, sale price, coupons, variants and price history can make an Amazon deal look bigger than it is, and what to verify before checkout.',
+    eyebrow: 'Smart shopping',
+    intro:
+      'A large percentage off is not proof of a good deal. MRP can be inflated, the cheapest variant may be different from the photo, and a coupon may apply only to a specific bank or quantity. The final payable price and exact variant matter more than the badge.',
+    sections: [
+      {
+        heading: 'Compare the payable price, not the MRP',
+        body:
+          'Start with the price you will actually pay after delivery charges and applicable coupons. Then ask whether the product is worth that amount without the crossed-out MRP. If the answer depends only on the discount percentage, pause.',
+      },
+      {
+        heading: 'Check the exact variant',
+        body:
+          'Colour, size, pack quantity, storage, wattage and model generation can all change the price. Confirm the selected variant matches the title and image. This is especially important for cables, storage boxes, clothing, earbuds and personal-care packs.',
+        bullets: [
+          'Check pack quantity and unit size.',
+          'Check seller and delivery date.',
+          'Check return or replacement terms.',
+          'Check whether a coupon has conditions.',
+        ],
+      },
+      {
+        heading: 'Use price history as context',
+        body:
+          'Price history can show whether a sale price is genuinely low or simply returning to its normal level. It is context, not a guarantee that the price will rise or fall. Findora prices are snapshots and can change; always confirm the current Amazon price before buying.',
+      },
+      {
+        heading: 'Watch for pressure tactics',
+        body:
+          'Countdowns, low-stock messages and deal labels are common during sales. They do not replace basic checks. If you did not need the product before seeing the discount, the cheapest option is usually not buying it.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Does a high MRP mean the product is premium?',
+        answer:
+          'No. MRP is a printed maximum price, not a quality score. Compare specifications, warranty, reviews and the actual payable price.',
+      },
+      {
+        question: 'Why can Findora and Amazon show different prices?',
+        answer:
+          'Amazon prices, coupons and availability can change after a product is listed. Treat the Findora price as a shortlist snapshot and verify the live price on Amazon.',
+      },
+    ],
+    relatedCollections: ['gifts-under-499', 'kitchen-organisation-under-499'],
+    relatedLinks: [
+      { label: 'See current deals', path: '/deals' },
+      { label: 'Read the affiliate disclosure', path: '/affiliate-disclosure' },
+    ],
+  },
+  {
+    slug: 'usb-c-cable-buying-guide',
+    title: 'USB-C Cable Buying Guide: Watts, Length and Braiding',
+    description:
+      'Choose a USB-C cable by wattage, data needs, length and durability, and avoid cheap cables that charge slowly or fail in a college bag.',
+    eyebrow: 'Charging guide',
+    intro:
+      'USB-C describes the connector, not the capability. Two cables that look identical can support very different charging watts and data speeds. The right choice depends on your charger, phone or laptop, and where the cable will be used.',
+    sections: [
+      {
+        heading: 'Match the wattage',
+        body:
+          'A cable rated below your charger can limit charging speed. For phones, the required wattage is usually lower than for laptops. Check the cable rating and the device requirement instead of assuming every USB-C cable supports fast charging.',
+      },
+      {
+        heading: 'Charging cable or data cable?',
+        body:
+          'Many budget cables focus on charging and offer basic data transfer. If you move large files, check the data-speed specification separately. A cable that charges quickly is not automatically a fast data cable.',
+      },
+      {
+        heading: 'Length and durability',
+        body:
+          'A short cable is tidy for a power bank. A longer cable is better when the plug point is behind furniture. Braided outer material and reinforced connectors usually survive bags better, but stiffness can make a cable harder to coil.',
+        bullets: [
+          'Avoid sharply bending the connector ends.',
+          'Keep one spare cable in your college bag.',
+          'Replace cables with exposed wires or loose connectors.',
+        ],
+      },
+      {
+        heading: 'Before you order',
+        body:
+          'Confirm both connector ends, length, wattage and pack quantity. Product photos sometimes show a different variant. If the cable becomes unusually hot or charging repeatedly disconnects, stop using it.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can a higher-watt cable damage my phone?',
+        answer:
+          'A properly made cable does not force extra power into the phone; the phone and charger negotiate charging. Poor-quality or damaged cables are the bigger risk.',
+      },
+      {
+        question: 'Is a braided cable always better?',
+        answer:
+          'Braiding can improve abrasion resistance, but connector quality and internal construction still matter. A stiff braided cable may also be less convenient in a small bag.',
+      },
+    ],
+    relatedCollections: ['hostel-essentials-under-499', 'college-desk-setup-under-1000'],
+    relatedLinks: [
+      { label: 'Browse chargers and cables', path: '/category/chargers-cables' },
+      { label: 'Browse cables and adapters', path: '/category/cables-adapters' },
+    ],
+  },
+];
+
+export const collectionPages: CollectionPage[] = [
+  {
+    slug: 'hostel-essentials-under-499',
+    title: 'Hostel Essentials Under ₹499',
+    description:
+      'Useful hostel essentials under ₹499 for Indian students: storage, charging, lighting, laundry, bottles and small room upgrades. Prices can change on Amazon.',
+    eyebrow: 'Student living',
+    intro:
+      'Small products that solve shared-room problems: charging, storage, laundry, lighting and daily comfort. Use this as a shortlist, check hostel rules for electrical items, and confirm the current price and variant on Amazon.',
+    maxPrice: 499,
+    categories: [
+      'Home & Kitchen',
+      'Bedding & Storage',
+      'Study & Stationery',
+      'Office Products',
+      'Chargers & Cables',
+      'Cables & Adapters',
+      'Health & Personal Care',
+      'Appliances',
+    ],
+    keywords: [
+      'hostel',
+      'storage box',
+      'organizer',
+      'organiser',
+      'laundry',
+      'desk lamp',
+      'extension board',
+      'water bottle',
+      'lunch box',
+      'pillow',
+      'bedsheet',
+      'blanket',
+      'towel',
+      'hanger',
+      'charging cable',
+      'usb cable',
+      'kettle',
+      'bucket',
+      'mug',
+    ],
+    excludeKeywords: ['car ', 'pet', 'dog', 'cat ', 'baby', 'toy', 'gaming', 'makeup', 'lipstick'],
+    buyingTips: [
+      'Measure shelf and cupboard space before buying storage.',
+      'Check hostel rules before buying kettles, heaters or extension boards.',
+      'Prefer washable, foldable and multi-purpose items.',
+    ],
+    relatedGuides: ['hostel-essentials-checklist-under-499', 'college-desk-setup-under-1000'],
+  },
+  {
+    slug: 'college-desk-setup-under-1000',
+    title: 'College Desk Setup Picks Under ₹1,000',
+    description:
+      'College desk setup products under ₹1,000: laptop stands, mice, keyboards, lamps, organisers, notebooks and cables for hostel and study desks.',
+    eyebrow: 'Desk setup',
+    intro:
+      'Start with comfort, not decoration. These picks focus on laptop height, input devices, lighting, cables and desk organisation for students and work-from-home corners.',
+    maxPrice: 1000,
+    categories: [
+      'Computer Accessories',
+      'Laptop Accessories',
+      'Office Products',
+      'Study & Stationery',
+      'Chargers & Cables',
+      'Cables & Adapters',
+      'Gaming Accessories',
+      'Mobile Accessories',
+    ],
+    keywords: [
+      'laptop stand',
+      'wireless mouse',
+      'keyboard',
+      'desk lamp',
+      'desk organizer',
+      'desk organiser',
+      'pen stand',
+      'notebook',
+      'desk mat',
+      'monitor stand',
+      'headphone stand',
+      'webcam',
+      'usb cable',
+      'charging cable',
+      'cable organizer',
+      'cable organiser',
+    ],
+    excludeKeywords: ['car ', 'pet', 'dog', 'cat ', 'baby', 'toy', 'phone holder for car'],
+    buyingTips: [
+      'Buy the item that fixes your biggest daily discomfort first.',
+      'Check laptop size and desk depth before ordering a stand.',
+      'Match cable wattage with your charger.',
+    ],
+    relatedGuides: ['college-desk-setup-under-1000', 'laptop-stand-vs-cooling-pad'],
+  },
+  {
+    slug: 'kitchen-organisation-under-499',
+    title: 'Kitchen Organisation Picks Under ₹499',
+    description:
+      'Kitchen organisation products under ₹499: storage jars, containers, racks, baskets and pantry helpers for small Indian kitchens and hostel cooking corners.',
+    eyebrow: 'Kitchen organisation',
+    intro:
+      'A tidy kitchen starts with containers and storage that match how you cook. Measure shelf height, check capacity and lid type, and avoid buying a large set before you know what needs storing.',
+    maxPrice: 499,
+    categories: ['Home & Kitchen', 'Appliances', 'Bedding & Storage'],
+    keywords: [
+      'kitchen storage',
+      'storage jar',
+      'storage container',
+      'airtight container',
+      'pantry',
+      'spice box',
+      'masala box',
+      'organizer',
+      'organiser',
+      'rack',
+      'basket',
+      'lunch box',
+      'water bottle',
+      'fridge storage',
+      'vegetable storage',
+    ],
+    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'makeup', 'desk organizer', 'desk organiser'],
+    buyingTips: [
+      'Check capacity in litres or millilitres, not only pack count.',
+      'Measure shelf height before buying tall jars.',
+      'Confirm whether lids are airtight or only dust covers.',
+    ],
+    relatedGuides: ['how-to-spot-fake-amazon-discounts'],
+  },
+  {
+    slug: 'christmas-decor-under-499',
+    title: 'Christmas Decor Under ₹499',
+    description:
+      'Christmas decor under ₹499 for homes, hostels and small rooms: ornaments, fairy lights, wreaths, torans and festive accents. Check current Amazon prices.',
+    eyebrow: 'Festive decor',
+    intro:
+      'Festive decor does not need a full room makeover. Ornaments, warm lights and one focal piece can change a hostel desk, balcony or living-room corner without taking much storage space after the season.',
+    maxPrice: 499,
+    categories: ['Home Decor', 'Home & Kitchen', 'Smart Home', 'Toys & Games'],
+    keywords: [
+      'christmas',
+      'xmas',
+      'tree ornament',
+      'ornaments',
+      'fairy lights',
+      'string lights',
+      'wreath',
+      'toran',
+      'santa',
+      'star light',
+      'festive decor',
+      'hanging balls',
+    ],
+    excludeKeywords: [
+      'pet',
+      'dog',
+      'cat ',
+      'baby clothes',
+      'costume',
+      'toy',
+      'toddler',
+      'montessori',
+      'educational block',
+    ],
+    buyingTips: [
+      'Check light length, power source and indoor/outdoor rating.',
+      'Count ornaments in the pack before comparing prices.',
+      'Choose reusable decor if storage space is limited.',
+    ],
+    relatedGuides: ['how-to-spot-fake-amazon-discounts'],
+  },
+  {
+    slug: 'winter-self-care-under-499',
+    title: 'Winter Self-Care Picks Under ₹499',
+    description:
+      'Winter self-care products under ₹499: lip care, moisturisers, lotions, hot water bags, blankets and everyday cold-weather comfort picks.',
+    eyebrow: 'Winter self-care',
+    intro:
+      'Cold weather makes small comforts matter: lip care, moisturiser, warm layers and a hot water bag for tired evenings. Check ingredients, size and usage instructions, especially for sensitive skin.',
+    maxPrice: 499,
+    categories: [
+      'Beauty',
+      'Beauty & Personal Care',
+      'Health & Personal Care',
+      'Grooming',
+      'Home & Kitchen',
+      'Bedding & Storage',
+      'Fashion',
+    ],
+    keywords: [
+      'lip balm',
+      'lip scrub',
+      'moisturizer',
+      'moisturiser',
+      'body lotion',
+      'hand cream',
+      'body butter',
+      'hot water bag',
+      'heating pad',
+      'blanket',
+      'socks',
+      'gloves',
+      'face cream',
+      'cold cream',
+      'winter',
+    ],
+    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car '],
+    buyingTips: [
+      'Check product size; small packs can look cheaper than they are.',
+      'Patch-test new skincare if your skin is sensitive.',
+      'Follow hot-water-bag safety instructions and inspect for leaks.',
+    ],
+    relatedGuides: ['how-to-spot-fake-amazon-discounts'],
+  },
+  {
+    slug: 'gifts-under-499',
+    title: 'Gifts Under ₹499 That Feel Useful',
+    description:
+      'Gift ideas under ₹499: mugs, lamps, jewellery, puzzles, photo frames, wallets and small useful products for students, friends and family.',
+    eyebrow: 'Budget gifts',
+    intro:
+      'A good budget gift is specific and useful, not merely discounted. Choose based on the person’s routine: desk, room, travel, reading, games or self-care. Confirm delivery date before ordering for an occasion.',
+    maxPrice: 499,
+    categories: [
+      'Jewellery',
+      'Home Decor',
+      'Toys & Games',
+      'Beauty',
+      'Health & Personal Care',
+      'Bags & Luggage',
+      'Watches',
+      'Office Products',
+      'Study & Stationery',
+    ],
+    keywords: [
+      'gift',
+      'mug',
+      'lamp',
+      'necklace',
+      'jewellery set',
+      'puzzle',
+      'board game',
+      'photo frame',
+      'keychain',
+      'wallet',
+      'perfume',
+      'candle',
+      'teddy',
+      'watch',
+      'notebook',
+      'water bottle',
+    ],
+    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'car ', 'replacement', 'refill'],
+    buyingTips: [
+      'Check delivery date before buying for a birthday or festival.',
+      'Avoid personal-care gifts if you do not know allergies or preferences.',
+      'Pack quantity and size matter more than the discount badge.',
+    ],
+    relatedGuides: ['how-to-spot-fake-amazon-discounts', 'budget-earbuds-buying-guide-india'],
+  },
+];
+
+export const guideBySlug = new Map(guidePages.map((guide) => [guide.slug, guide]));
+export const collectionBySlug = new Map(
+  collectionPages.map((collection) => [collection.slug, collection])
+);
