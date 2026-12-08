@@ -80,6 +80,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Categories
                 </button>
               </li>
+              {/* Collections/guides are server-rendered routes outside the
+                  SPA router, so these must be real anchors (crawlable
+                  internal links), not onNavigate buttons. */}
+              <li>
+                <a href="/collections" className="hover:text-white transition-colors">
+                  Budget Collections
+                </a>
+              </li>
+              <li>
+                <a href="/guides" className="hover:text-white transition-colors">
+                  Buying Guides
+                </a>
+              </li>
               <li>
                 <button
                   onClick={() => onNavigate('/compare')}
@@ -102,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="hover:text-white transition-colors flex items-center gap-1.5"
                 >
                   <BookOpen className="w-3.5 h-3.5 text-white" />
-                  <span>Buying Guides & Blog</span>
+                  <span>Blog</span>
                 </button>
               </li>
             </ul>
