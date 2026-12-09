@@ -147,9 +147,9 @@ function pageShell(options: {
   </script>
 </head>
 <body>
-  <header><div class="wrap nav"><a class="brand" href="/">FINDORA</a><nav class="navlinks" aria-label="Main navigation"><a href="/collections">Collections</a><a href="/blog">Buying guides</a><a href="/deals">Deals</a><a href="/categories">Categories</a><a href="/products">All products</a></nav></div></header>
+  <header><div class="wrap nav"><a class="brand" href="/">FINDORA</a><nav class="navlinks" aria-label="Main navigation"><a href="/collections">Collections</a><a href="/guides">Buying guides</a><a href="/deals">Deals</a><a href="/categories">Categories</a><a href="/products">All products</a></nav></div></header>
   <main><div class="wrap">${options.body}</div></main>
-  <footer><div class="wrap footer-grid"><div><strong>Findora</strong><div>We search. You shop.</div></div><div><a href="/affiliate-disclosure">Affiliate disclosure</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></div></div></footer>
+  <footer><div class="wrap footer-grid"><div><strong>Findora</strong><div>We search. You shop.</div></div><div><a href="/collections">Collections</a> · <a href="/guides">Buying guides</a> · <a href="/affiliate-disclosure">Affiliate disclosure</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></div></div></footer>
   <script>
     document.querySelectorAll('[data-copy-link]').forEach(function(button){button.addEventListener('click',function(){var link=button.getAttribute('data-copy-link');if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){button.textContent='Copied';});}});});
   </script>
@@ -239,7 +239,7 @@ function renderGuide(base: string, guide: GuidePage): string {
       },
       breadcrumbJsonLd(base, [
         { name: 'Home', path: '/' },
-        { name: 'Buying guides', path: '/blog' },
+        { name: 'Buying guides', path: '/guides' },
         { name: guide.title, path },
       ]),
     ],
@@ -411,7 +411,6 @@ function renderCollection(
     <h2>More Findora lists</h2>
     <div class="links">${collectionPages
       .filter((item) => item.slug !== collection.slug)
-      .slice(0, 4)
       .map(
         (item) => `<a class="link-card" href="/collections/${item.slug}"><span class="meta">${escapeHtml(item.eyebrow)}</span><h3>${escapeHtml(item.title)}</h3></a>`
       )
@@ -502,7 +501,7 @@ function renderNotFound(base: string, path: string): string {
       <p class="intro">That list or guide is not available. Start with a current collection or buying guide.</p>
       <div class="links">
         <a class="link-card" href="/collections"><h3>Browse collections</h3></a>
-        <a class="link-card" href="/blog"><h3>Read buying guides</h3></a>
+        <a class="link-card" href="/guides"><h3>Read buying guides</h3></a>
         <a class="link-card" href="/deals"><h3>See deals</h3></a>
         <a class="link-card" href="/products"><h3>All products</h3></a>
       </div>
