@@ -170,7 +170,7 @@ function breadcrumbJsonLd(base: string, items: Array<{ name: string; path: strin
   };
 }
 
-function renderGuide(base: string, guide: GuidePage): string {
+function renderGuide(base: string, guide: GuidePage, products: CollectionProduct[] = []): string {
   const path = `/guides/${guide.slug}`;
   const relatedCollections = guide.relatedCollections
     .map((slug) => collectionBySlug.get(slug))
@@ -191,6 +191,11 @@ function renderGuide(base: string, guide: GuidePage): string {
           </section>`
       )
       .join('')}
+    ${
+      products.length
+        ? `<h2>Products that fit this guide</h2><p class="small">Stored Findora prices. Check the current price, variant and delivery on Amazon before buying.</p>${productCardsHtml(products)}`
+        : ''
+    }
     ${
       relatedCollections.length
         ? `<h2>Shop the shortlist</h2><div class="links">${relatedCollections
@@ -217,6 +222,7 @@ function renderGuide(base: string, guide: GuidePage): string {
     description: guide.description,
     path,
     type: 'article',
+    image: products[0]?.image,
     body,
     jsonLd: [
       {
@@ -357,20 +363,11 @@ function formatPrice(price: number): string {
   return `₹${Math.round(price).toLocaleString('en-IN')}`;
 }
 
-function renderCollection(
-  base: string,
-  collection: CollectionPage,
-  products: CollectionProduct[]
-): string {
-  const path = `/collections/${collection.slug}`;
-  const relatedGuides = collection.relatedGuides
-    .map((slug) => guideBySlug.get(slug))
-    .filter(Boolean) as GuidePage[];
-  const productCards = products.length
-    ? `<div class="grid">${products
-        .map((product) => {
-          const productPath = `/product/${product.slug}`;
-          return `
+function productCardsHtml(products: CollectionProduct[]): string {
+  return `<div class="grid">${products
+    .map((product) => {
+      const productPath = `/product/${product.slug}`;
+      return `
             <a class="card" href="${escapeHtml(productPath)}">
               <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
               <span class="card-body">
@@ -385,8 +382,21 @@ function renderCollection(
                 <span class="cta">View product</span>
               </span>
             </a>`;
-        })
-        .join('')}</div>`
+    })
+    .join('')}</div>`;
+}
+
+function renderCollection(
+  base: string,
+  collection: CollectionPage,
+  products: CollectionProduct[]
+): string {
+  const path = `/collections/${collection.slug}`;
+  const relatedGuides = collection.relatedGuides
+    .map((slug) => guideBySlug.get(slug))
+    .filter(Boolean) as GuidePage[];
+  const productCards = products.length
+    ? productCardsHtml(products)
     : `<div class="notice">This shortlist is being refreshed. Browse <a href="/deals">current deals</a> or <a href="/categories">all categories</a> meanwhile.</div>`;
 
   const body = `
@@ -515,13 +525,29 @@ export function registerGrowthPageRoutes(app: any, getFeedDb: () => Promise<any>
     res.type('html').send(renderIndex(baseUrl(req), 'guides'));
   });
 
-  app.get('/guides/:slug', (req: any, res: any) => {
+  app.get('/guides/:slug', async (req: any, res: any) => {
     const guide = guideBySlug.get(req.params.slug);
     if (!guide) {
       return res.status(404).type('html').send(renderNotFound(baseUrl(req), req.path));
     }
-    res.setHeader('Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
-    return res.type('html').send(renderGuide(baseUrl(req), guide));
+    let products: CollectionProduct[] = [];
+    const related = guide.relatedCollections
+      .map((slug) => collectionBySlug.get(slug))
+      .find(Boolean) as CollectionPage | undefined;
+    if (related) {
+      try {
+        products = (await loadCollectionProducts(getFeedDb, related)).slice(0, 12);
+      } catch (error) {
+        console.error('[GUIDE PAGE PRODUCTS ERROR]', error);
+      }
+    }
+    res.setHeader(
+      'Cache-Control',
+      products.length
+        ? 'public, s-maxage=3600, stale-while-revalidate=86400'
+        : 'public, s-maxage=300, stale-while-revalidate=3600'
+    );
+    return res.type('html').send(renderGuide(baseUrl(req), guide, products));
   });
 
   app.get('/collections', (req: any, res: any) => {
