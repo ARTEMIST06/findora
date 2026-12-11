@@ -354,7 +354,23 @@ async function loadCollectionProducts(
     }
   }
 
-  return [...deduped.values()]
+  // Second pass: the same listing imported twice can carry slightly
+  // different titles (so the name key above misses it) while reusing the
+  // exact product image. One card per image keeps landing pages from
+  // showing the same product twice at two prices.
+  const byImage = new Map<string, CollectionProduct>();
+  for (const product of deduped.values()) {
+    const existing = byImage.get(product.image);
+    if (
+      !existing ||
+      product.score > existing.score ||
+      (product.score === existing.score && product.price < existing.price)
+    ) {
+      byImage.set(product.image, product);
+    }
+  }
+
+  return [...byImage.values()]
     .sort((a, b) => b.score - a.score || b.discount - a.discount || a.price - b.price)
     .slice(0, 36);
 }
