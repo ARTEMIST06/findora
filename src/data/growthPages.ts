@@ -408,6 +408,69 @@ export const guidePages: GuidePage[] = [
       { label: 'Browse cables and adapters', path: '/category/cables-adapters' },
     ],
   },
+  {
+    slug: 'christmas-secret-santa-gifts-under-499',
+    title: 'Christmas & Secret Santa Gifts Under ₹499 That People Actually Use',
+    description:
+      'Christmas and Secret Santa gift ideas under ₹499 for college, hostel and office exchanges in India: useful desk, room and self-care picks, plus delivery-date checks before you order.',
+    eyebrow: 'Christmas gifts',
+    intro:
+      'Secret Santa budgets are usually fixed, and the exchange date is not flexible. The safest gift under ₹499 is something the person will use weekly — a desk or room upgrade, a mug they will actually drink from, or a small self-care item — rather than a novelty that gets regifted by January. Order early enough that delivery, not the discount, decides whether the gift arrives.',
+    sections: [
+      {
+        heading: '1. Match the gift to their daily routine',
+        body:
+          'Think about where the person spends time. A desk lamp, notebook or organiser suits a student or colleague who studies or works at a desk. A photo frame, candle or small plant suits someone who decorates their room. A mug, water bottle or lunch accessory works for almost anyone, which is why it is the reliable fallback when you barely know your Secret Santa pick.',
+        bullets: [
+          'Desk person: lamp, notebook, pen stand or cable organiser.',
+          'Room person: photo frame, candle, mini plant or fairy lights.',
+          'Unknown pick: a good mug or bottle beats a random novelty.',
+        ],
+      },
+      {
+        heading: '2. Check the delivery date before the price',
+        body:
+          'A gift that arrives after the exchange is not a gift. On the Amazon product page, confirm the delivery estimate for the exact variant and pincode before ordering, and keep a buffer of a few days in December when delivery networks are busiest. If the estimate is tight, choose a different item from the shortlist instead of paying more for the same thing.',
+      },
+      {
+        heading: '3. Avoid gifts that need personal information',
+        body:
+          'Perfume, skincare and jewellery can be lovely, but they depend on allergies, skin type and taste. Unless you know the person well, prefer neutral useful items. If you do buy personal care, choose widely used basics and check the size — a tiny pack can look like a bigger gift in photos than it is in hand.',
+      },
+      {
+        heading: '4. Make a small gift feel complete',
+        body:
+          'Presentation carries a budget gift: remove price stickers, add a short handwritten note, and wrap it simply. For hostel and office exchanges, a useful item plus a note about why you picked it feels more personal than a costlier generic item. Keep the total — gift plus wrapping — inside the agreed budget so nobody feels short-changed.',
+      },
+      {
+        heading: 'A sensible shortlist order',
+        body:
+          'Start with the gifts-under-₹499 collection below, filter by the person’s routine, then check size, pack quantity and delivery date on Amazon. Prices on Findora are stored snapshots and can change, so confirm the current price and variant before ordering. If your exchange is in a hostel or classroom, the Christmas decor collection has small festive items that double as gifts.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is a good Secret Santa gift under ₹499 in India?',
+        answer:
+          'Something used weekly: a desk lamp, notebook, mug, water bottle, photo frame or small organiser. Useful gifts survive the exchange; novelty items usually do not.',
+      },
+      {
+        question: 'When should I order a Christmas gift online?',
+        answer:
+          'As early as you can in December, and always check the delivery estimate for your pincode on the product page. Keep a few days of buffer before the exchange date.',
+      },
+      {
+        question: 'Is perfume a safe Secret Santa gift?',
+        answer:
+          'Only if you know the person’s taste and that they have no fragrance sensitivity. For someone you barely know, a neutral useful item is safer.',
+      },
+    ],
+    relatedCollections: ['gifts-under-499', 'christmas-decor-under-499'],
+    relatedLinks: [
+      { label: 'See current deals', path: '/deals' },
+      { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
+    ],
+  },
 ];
 
 export const collectionPages: CollectionPage[] = [
@@ -579,7 +642,7 @@ export const collectionPages: CollectionPage[] = [
       'Count ornaments in the pack before comparing prices.',
       'Choose reusable decor if storage space is limited.',
     ],
-    relatedGuides: ['how-to-spot-fake-amazon-discounts'],
+    relatedGuides: ['christmas-secret-santa-gifts-under-499', 'how-to-spot-fake-amazon-discounts'],
   },
   {
     slug: 'winter-self-care-under-499',
@@ -668,7 +731,11 @@ export const collectionPages: CollectionPage[] = [
       'Avoid personal-care gifts if you do not know allergies or preferences.',
       'Pack quantity and size matter more than the discount badge.',
     ],
-    relatedGuides: ['how-to-spot-fake-amazon-discounts', 'budget-earbuds-buying-guide-india'],
+    relatedGuides: [
+      'christmas-secret-santa-gifts-under-499',
+      'how-to-spot-fake-amazon-discounts',
+      'budget-earbuds-buying-guide-india',
+    ],
   },
 ];
 
