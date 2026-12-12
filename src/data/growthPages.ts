@@ -471,6 +471,69 @@ export const guidePages: GuidePage[] = [
       { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
     ],
   },
+  {
+    slug: 'winter-essentials-under-499-india',
+    title: 'Winter Essentials Under ₹499: Stay Warm Without Overspending',
+    description:
+      'A practical winter essentials checklist under ₹499 for Indian homes and hostels: lip care, moisturiser, hot water bags, socks, blankets and room comfort, in the order worth buying.',
+    eyebrow: 'Winter essentials',
+    intro:
+      'Winter discomfort is mostly small and fixable: cracked lips, dry skin, cold feet and a bed that never quite warms up. None of that needs a big spend. This checklist orders the under-₹499 basics by how much daily comfort each one actually buys, so a hostel room or a first flat feels warmer without a pile of impulse purchases.',
+    sections: [
+      {
+        heading: '1. Fix skin first — it is the cheapest comfort',
+        body:
+          'Dry, cracked skin is the winter problem you feel all day. A lip balm you will actually carry, a body lotion or cold cream for after showers, and a hand cream near the sink cover most of it. Check the pack size before comparing prices: a small tube at a low price can cost more per gram than a bigger pack, and a pump bottle usually gets used more consistently than a jar.',
+        bullets: [
+          'Lip balm: keep one in your bag and one at your desk, or it will not get used.',
+          'Body lotion or cold cream: apply right after bathing for best effect.',
+          'Sensitive skin: patch-test new products and prefer fragrance-light options.',
+        ],
+      },
+      {
+        heading: '2. Warm the bed, not the whole room',
+        body:
+          'Heating a whole room is expensive; warming where you sleep is not. A hot water bag at the feet, an extra blanket layer, and warm socks do most of the work in a hostel or rented room. With hot water bags, follow the filling instructions, check for leaks before first use, and never use boiling water — most burns come from overfilling, not from the bag itself.',
+      },
+      {
+        heading: '3. Layers you will wear daily beat one heavy purchase',
+        body:
+          'Thermal inners, woollen socks and gloves get worn every day, which makes them better value than a single statement jacket. Check the size chart rather than guessing — winter layers that are too tight feel colder, not warmer. If you commute early or ride a two-wheeler, gloves and a neck warmer matter more than anything else on this list.',
+      },
+      {
+        heading: '4. Small room comforts for evenings',
+        body:
+          'A mug for hot drinks, a small room heater only if your hostel or landlord allows one, and sealing the gap under the door with a draft stopper all help more than they cost. Check hostel rules before buying any heating appliance — many hostels ban them, and a confiscated heater is the worst-value purchase on this page.',
+      },
+      {
+        heading: 'A sensible buying order',
+        body:
+          'Start with lip care and moisturiser, then a hot water bag and warm socks, then layers, then room comforts. Skip anything you will only use twice a season. Prices on Findora are stored snapshots and can change, so use the winter collection below as a shortlist and confirm the current price, size and variant on Amazon before ordering.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What are the most useful winter essentials under ₹499?',
+        answer:
+          'Lip balm, body lotion or cold cream, a hot water bag, woollen socks and gloves. These solve the daily winter discomforts — dry skin, cold feet and a cold bed — for the least money.',
+      },
+      {
+        question: 'Is a hot water bag safe to use every night?',
+        answer:
+          'Yes, if you follow the instructions: fill with hot (not boiling) water, expel excess air, check the stopper and seams for leaks, and use a cover so it is not against bare skin all night. Replace it if the rubber cracks or smells strongly.',
+      },
+      {
+        question: 'Can I use a room heater in a hostel?',
+        answer:
+          'Many hostels ban personal heaters for fire-safety and load reasons, so check your hostel rules first. A hot water bag, extra blanket and warm layers usually solve the problem without breaking any rule.',
+      },
+    ],
+    relatedCollections: ['winter-self-care-under-499', 'hostel-essentials-under-499'],
+    relatedLinks: [
+      { label: 'See current deals', path: '/deals' },
+      { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
+    ],
+  },
 ];
 
 export const collectionPages: CollectionPage[] = [
@@ -685,7 +748,7 @@ export const collectionPages: CollectionPage[] = [
       'Patch-test new skincare if your skin is sensitive.',
       'Follow hot-water-bag safety instructions and inspect for leaks.',
     ],
-    relatedGuides: ['how-to-spot-fake-amazon-discounts'],
+    relatedGuides: ['winter-essentials-under-499-india', 'how-to-spot-fake-amazon-discounts'],
   },
   {
     slug: 'gifts-under-499',
