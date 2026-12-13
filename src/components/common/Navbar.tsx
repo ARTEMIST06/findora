@@ -146,9 +146,29 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             >
               Categories
             </button>
+            <a
+              href="/collections"
+              className={`px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full transition-all ${
+                currentRoute.startsWith('/collections')
+                  ? 'text-slate-900 bg-slate-900/5 font-semibold shadow-inner'
+                  : 'hover:text-slate-900 hover:bg-slate-900/[0.03]'
+              }`}
+            >
+              Collections
+            </a>
+            <a
+              href="/guides"
+              className={`px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full transition-all ${
+                currentRoute.startsWith('/guides')
+                  ? 'text-slate-900 bg-slate-900/5 font-semibold shadow-inner'
+                  : 'hover:text-slate-900 hover:bg-slate-900/[0.03]'
+              }`}
+            >
+              Guides
+            </a>
             <button
               onClick={() => onNavigate('/compare')}
-              className={`px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full transition-all flex items-center gap-1.5 ${
+              className={`hidden xl:flex px-2.5 xl:px-3.5 py-1.5 xl:py-2 rounded-full transition-all items-center gap-1.5 ${
                 currentRoute === '/compare'
                   ? 'text-slate-900 bg-slate-900/5 font-semibold shadow-inner'
                   : 'hover:text-slate-900 hover:bg-slate-900/[0.03]'
@@ -469,6 +489,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
             >
               Categories
             </button>
+            <a
+              href="/collections"
+              className="px-3.5 py-2.5 rounded-xl text-left hover:bg-slate-900/[0.03]"
+            >
+              Budget Collections
+            </a>
+            <a
+              href="/guides"
+              className="px-3.5 py-2.5 rounded-xl text-left hover:bg-slate-900/[0.03]"
+            >
+              Buying Guides
+            </a>
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);

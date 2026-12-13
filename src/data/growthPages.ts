@@ -534,6 +534,69 @@ export const guidePages: GuidePage[] = [
       { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
     ],
   },
+  {
+    slug: 'small-room-decor-under-499-india',
+    title: 'Small Room Decor Under ₹499: Photo Frames, Lights and Wall Picks',
+    description:
+      'Budget home decor ideas under ₹499 for small Indian rooms, hostels and rented flats: photo frame sets, fairy lights, wall hangings and cushion covers, with size and hanging checks before you order.',
+    eyebrow: 'Home decor',
+    intro:
+      'A small room does not need a makeover; it needs two or three pieces that change how the wall and the light feel. Photo frames, warm fairy lights and one textile — a cushion cover or curtain — do most of the work for under ₹499 each, and all of them move with you when the room changes. The mistakes to avoid are sizing mistakes: frames too small for the wall, lights too short for the span, and hangings that need drilling in a rented room.',
+    sections: [
+      {
+        heading: '1. Photo frames: buy the set, plan the wall',
+        body:
+          'A set of frames looks intentional where a single small frame looks lost. Before ordering, check the frame sizes in inches, whether the front is glass or acrylic (acrylic is safer in hostels and kids’ rooms), and whether prints are included or you need your own photos printed. Lay the arrangement on the bed first, then hang — most crooked galleries were never planned on a flat surface.',
+        bullets: [
+          'Check each frame size, not only the number of frames in the set.',
+          'Acrylic fronts survive hostel moves better than glass.',
+          'Adhesive hooks suit rented walls; check the weight limit per hook.',
+        ],
+      },
+      {
+        heading: '2. Fairy lights: length and power source decide everything',
+        body:
+          'Warm-white string lights change a room more per rupee than almost anything else, but only if they reach. Measure the span you want to cover and add slack for draping. USB-powered lights work from a power bank or laptop in a hostel; battery ones need cells you will forget to replace; plug-in ones need a socket near the wall. Check whether the listing is indoor-only before using lights on a balcony.',
+      },
+      {
+        heading: '3. One textile beats five small knick-knacks',
+        body:
+          'Cushion covers, a bedsheet in a calmer colour, or a light curtain changes the largest visible surface in the room. Check cushion size (16×16 and 18×18 inches are both common and not interchangeable) and curtain length against your window before ordering. Washable cotton blends are easier to live with than delicate fabrics in a shared room.',
+      },
+      {
+        heading: '4. Wall hangings without drilling',
+        body:
+          'Tapestries, dream catchers, wall stickers and hanging planters add height to bare walls. In rented rooms and hostels, prefer adhesive hooks and removable stickers, and test a small patch first — cheap stickers can peel paint on removal. Keep hangings away from kitchen steam and bathroom humidity, which warp paper-based decor quickly.',
+      },
+      {
+        heading: 'A sensible buying order',
+        body:
+          'Start with lights for the evening feel, then a frame set for the main wall, then one textile. Skip themed decor you will tire of in a month. Prices on Findora are stored snapshots and can change, so use the home decor collection below as a shortlist and confirm the current price, size and pack quantity on Amazon before ordering.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What home decor makes the biggest difference under ₹499?',
+        answer:
+          'Warm fairy lights and a photo frame set. Lights change how the room feels at night, and a planned frame arrangement makes a bare wall look finished. Both move easily between rooms.',
+      },
+      {
+        question: 'How do I hang decor in a rented room without drilling?',
+        answer:
+          'Use adhesive hooks rated for the item’s weight and removable wall stickers. Test stickers on a hidden patch first, and keep heavy frames on hooks, not tape.',
+      },
+      {
+        question: 'Are photo frame sets sold with photos included?',
+        answer:
+          'It varies. Some sets include sample prints, others are frames only. Check the listing details for what is in the box and the exact frame sizes before ordering.',
+      },
+    ],
+    relatedCollections: ['home-decor-under-499', 'gifts-under-499'],
+    relatedLinks: [
+      { label: 'Browse home decor', path: '/category/home-decor' },
+      { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
+    ],
+  },
 ];
 
 export const collectionPages: CollectionPage[] = [
@@ -796,9 +859,46 @@ export const collectionPages: CollectionPage[] = [
     ],
     relatedGuides: [
       'christmas-secret-santa-gifts-under-499',
+      'small-room-decor-under-499-india',
       'how-to-spot-fake-amazon-discounts',
       'budget-earbuds-buying-guide-india',
     ],
+  },
+  {
+    slug: 'home-decor-under-499',
+    title: 'Home Decor Under ₹499: Photo Frames, Lights & Wall Decor',
+    description:
+      'Home decor picks under ₹499 for small rooms, hostels and rented flats in India: photo frame sets, fairy lights, wall hangings, cushion covers and candles. Prices can change on Amazon.',
+    eyebrow: 'Home decor',
+    intro:
+      'Small-room decor that earns its wall space: photo frame sets, warm fairy lights, wall hangings and cushion covers under ₹499. Check sizes, pack quantity and how each piece hangs — especially in rented rooms where drilling is not an option — and confirm the current price and variant on Amazon.',
+    maxPrice: 499,
+    categories: ['Home Decor', 'Home & Kitchen', 'Bedding & Storage'],
+    keywords: [
+      'photo frame',
+      'wall decor',
+      'wall hanging',
+      'fairy lights',
+      'string lights',
+      'cushion cover',
+      'dream catcher',
+      'wall sticker',
+      'tapestry',
+      'candle',
+      'vase',
+      'artificial plant',
+      'curtain',
+      'wall clock',
+      'showpiece',
+      'home decor',
+    ],
+    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'christmas', 'xmas', 'santa'],
+    buyingTips: [
+      'Check frame and cushion sizes in inches before comparing prices.',
+      'Measure the span before buying fairy lights; check the power source.',
+      'In rented rooms, prefer adhesive hooks over drilling.',
+    ],
+    relatedGuides: ['small-room-decor-under-499-india', 'how-to-spot-fake-amazon-discounts'],
   },
 ];
 
