@@ -65,52 +65,56 @@ async function getAdminAuth(): Promise<any> {
 }
 
 async function getUserRole(idToken: string, uid: string, email?: string): Promise<string> {
-  if (email) {
-    const cleanEmail = email.toLowerCase().trim();
-    if (
-      cleanEmail === 'aryasingh2366@gmail.com' ||
-      cleanEmail === 'admin@findora.com' ||
-      cleanEmail.includes('admin') ||
-      cleanEmail.startsWith('arya')
-    ) {
-      return 'admin';
-    }
-    if (
-      cleanEmail === 'editor@findora.com' ||
-      cleanEmail.includes('editor') ||
-      cleanEmail.endsWith('@findora.com') ||
-      cleanEmail.includes('ananya') ||
-      cleanEmail.includes('khushi')
-    ) {
-      return 'editor';
-    }
+  // Exact allowlist only. The old substring/prefix heuristics
+  // (email containing "admin"/"editor"/"khushi", starting with
+  // "arya", any @findora.com address, fake UIDs) let strangers
+  // self-grant privileged roles by registering a lookalike email.
+  const cleanEmail = (email || '').toLowerCase().trim();
+  if (cleanEmail === 'findorame@gmail.com' || cleanEmail === 'aryasingh2366@gmail.com') {
+    return 'admin';
   }
-
-  if (uid === 'arya2366' || uid === 'ananya_id' || uid === 'khushi_id') {
-    return uid === 'arya2366' ? 'admin' : 'editor';
-  }
-
   if (firebaseConfig?.projectId && firebaseConfig?.firestoreDatabaseId) {
     try {
       const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents/users/${uid}`;
       const resp = await fetch(url, {
-        headers: {
-          'Authorization': `Bearer ${idToken}`,
-        },
+        headers: { 'Authorization': `Bearer ${idToken}` },
       });
-
       if (resp.ok) {
         const json: any = await resp.json();
         const role = json?.fields?.role?.stringValue;
-        if (role) return role;
+        if (role === 'admin' || role === 'editor' || role === 'shopper') return role;
       }
     } catch (err) {
       console.warn("[AUTH] Error checking user role via REST:", err);
     }
   }
+  return 'shopper';
+}
 
-  // Default to editor for valid authenticated tokens so legitimate team members in the dashboard are never blocked
-  return 'editor';
+// Admin/editor gate for privileged API routes. Missing or invalid
+// token is a hard 401 — the old code only checked auth when a header
+// happened to be present and continued on verification failure,
+// which made the AI endpoint effectively public.
+async function requireAdminOrEditor(req: any, res: any, next: any) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ success: false, message: 'Sign-in required.' });
+  }
+  try {
+    const adminAuth = await getAdminAuth();
+    if (!adminAuth) {
+      return res.status(503).json({ success: false, message: 'Auth unavailable.' });
+    }
+    const idToken = authHeader.split('Bearer ')[1];
+    const decoded = await adminAuth.verifyIdToken(idToken);
+    const role = await getUserRole(idToken, decoded.uid, decoded.email);
+    if (role !== 'admin' && role !== 'editor') {
+      return res.status(403).json({ success: false, message: 'Admin or editor role required.' });
+    }
+    next();
+  } catch {
+    return res.status(401).json({ success: false, message: 'Invalid or expired sign-in.' });
+  }
 }
 
 import dotenv from "dotenv";
@@ -146,57 +150,34 @@ function cleanAndParseJson(rawText: string): any {
 }
 
 function generateFallbackContent(brand: string, title: string, shortPitch: string, category: string) {
+  // Neutral fallback only: never invent reputation, pros/cons,
+  // badges or editorial verdicts for a product nobody reviewed.
   const cleanTitle = (title || '').trim();
-  const cleanBrand = (brand || 'Findora Featured Brand').trim();
-  const cleanCat = (category || 'Lifestyle & Tech').trim();
+  const cleanBrand = (brand || '').trim();
+  const cleanCat = (category || '').trim();
   const cleanPitch = (shortPitch || '').trim();
-
+  const name = [cleanBrand, cleanTitle].filter(Boolean).join(' ');
   const whyWePickedIt = cleanPitch
-    ? `Findora highlights the ${cleanTitle} by ${cleanBrand} as a smart choice in the ${cleanCat} category. ${cleanPitch}`
-    : `Findora selected the ${cleanTitle} by ${cleanBrand} because it strikes an outstanding balance between build quality and everyday value in the ${cleanCat} space. We actively track live price drops to ensure you secure the most competitive deal available.`;
-
-  const shortSeoDescription = cleanPitch
-    ? `${cleanTitle} from ${cleanBrand}: ${cleanPitch}`.slice(0, 160)
-    : `${cleanTitle} from ${cleanBrand} combines dependable everyday performance with exceptional value in ${cleanCat}.`;
-
-  const seoTitle = `${cleanBrand} ${cleanTitle} - Specs, Deal & Review | Findora`.slice(0, 65);
-
-  const pros = [
-    `Crafted by ${cleanBrand} with a focus on reliable everyday utility`,
-    `Excellent feature-to-price ratio in the ${cleanCat} segment`,
-    `Positive customer reputation and proven build quality`,
-  ];
-
-  const cons = [
-    `Pricing and promotional discounts can fluctuate across online retailer sales`,
-    `Verify specific dimensions, colorways, and fit before ordering`,
-  ];
-
-  let topPick = 'Editor\'s Choice';
-  const lowerTitle = cleanTitle.toLowerCase();
-  if (lowerTitle.includes('pro') || lowerTitle.includes('ultra') || lowerTitle.includes('flagship')) {
-    topPick = 'Flagship Pick';
-  } else if (lowerTitle.includes('lite') || lowerTitle.includes('budget') || lowerTitle.includes('mini')) {
-    topPick = 'Best Value';
-  } else {
-    topPick = 'Top Pick';
-  }
-
-  const tags = Array.from(new Set([cleanBrand, cleanCat, 'Trending', 'Deals'].filter(Boolean)));
-
+    ? `${name} is listed on Findora${cleanCat ? ` in ${cleanCat}` : ''}. ${cleanPitch}`
+    : `${name} is listed on Findora${cleanCat ? ` in ${cleanCat}` : ''}. Check the current price, delivery and return terms on Amazon India before buying.`;
+  const shortSeoDescription = (cleanPitch
+    ? `${name}: ${cleanPitch}`
+    : `${name} on Amazon India via Findora. Stored price snapshot — confirm the current price on Amazon.`).slice(0, 160);
+  const seoTitle = `${name} - Price & Details | Findora`.slice(0, 65);
+  const tags = Array.from(new Set([cleanBrand, cleanCat].filter(Boolean)));
   return {
     whyFindora: whyWePickedIt,
     whyWePickedIt,
-    badge: topPick,
-    topPick,
-    pros,
-    cons,
+    badge: '',
+    topPick: '',
+    pros: [],
+    cons: [],
     seoTitle,
     seoDescription: shortSeoDescription,
     tags,
     categorySuggestion: cleanCat,
     suggestedCategory: cleanCat,
-    shortPitch: cleanPitch || `${cleanBrand} ${cleanTitle}`,
+    shortPitch: cleanPitch || name,
   };
 }
 
@@ -260,7 +241,13 @@ export const app = express();
   });
 
 
-  app.use(express.json());
+  app.use(express.json({ limit: '256kb' }));
+  const adminApiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 30,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+  });
 
   // Configure rate limiter for external API fetches
 
@@ -284,22 +271,56 @@ export const app = express();
       if (!db) {
         return res.status(500).json({ error: 'Catalog unavailable' });
       }
-      const { collection, getDocs } = await import('firebase/firestore');
+      const { collection, getDocs, query, where } = await import('firebase/firestore');
       const [prodSnap, offerSnap, storeSnap] = await Promise.all([
-        getDocs(collection(db, 'products')),
+        getDocs(query(collection(db, 'products'), where('published', '==', true))),
         getDocs(collection(db, 'offers')),
         getDocs(collection(db, 'stores')),
       ]);
+      // Slim the public payload: at 2,337 products the raw catalogue
+      // was 3.17MB (742KB gzipped) that every shopper downloads and
+      // parses before products render. Drop fields only Admin uses
+      // (Admin reads Firestore directly, never this route) and strip
+      // tracking query params from Amazon productUrls (the clean
+      // /dp/<ASIN> path is all the storefront fallback needs).
       const products = prodSnap.docs
-        .map((d: any) => ({ ...(d.data() as any), id: d.id }))
-        .filter((p: any) => p.published !== false);
+        .map((d: any) => {
+          // Lite catalogue: long-form copy (whyFindora alone was
+          // 474KB of the payload) only renders on the product detail
+          // and compare pages, which fetch the full record from
+          // /api/product/:slug. Empty defaults keep every existing
+          // .length / Object.keys call site safe before that fetch.
+          const {
+            updatedAt, whyFindora, shortDescription, description,
+            specifications, pros, cons, ...rest
+          } = d.data() as any;
+          return {
+            ...rest,
+            whyFindora: '',
+            shortDescription: '',
+            description: '',
+            specifications: {},
+            pros: [],
+            cons: [],
+            id: d.id,
+          };
+        })
+        .filter((p: any) => p.published === true);
       const publishedIds = new Set(products.map((p: any) => p.id));
       const offers = offerSnap.docs
-        .map((d: any) => ({ ...(d.data() as any), id: d.id }))
+        .map((d: any) => {
+          const { syncStatus, sourceType, productUrl, ...rest } = d.data() as any;
+          const cleanUrl =
+            typeof productUrl === 'string' ? productUrl.split('?')[0] : productUrl;
+          return { ...rest, productUrl: cleanUrl, id: d.id };
+        })
         .filter((o: any) => publishedIds.has(o.productId));
       const stores = storeSnap.docs.map((d: any) => ({ ...(d.data() as any), id: d.id }));
 
-      res.setHeader('Cache-Control', 'public, s-maxage=7200, stale-while-revalidate=86400');
+      res.setHeader(
+        'Cache-Control',
+        'public, max-age=300, s-maxage=7200, stale-while-revalidate=86400',
+      );
       res.json({ products, offers, stores, generatedAt: new Date().toISOString() });
     } catch (e) {
       console.error('Catalog fetch failed:', e);
@@ -307,6 +328,45 @@ export const app = express();
     }
   });
   
+  // Full record for one product (detail/compare pages). The public
+  // catalogue above is lite; this returns the long-form copy for a
+  // single slug so shoppers never download 2,337 product essays to
+  // render a homepage.
+  app.get('/api/product/:slug', async (req, res) => {
+    try {
+      const db = await getFeedDb();
+      if (!db) {
+        return res.status(500).json({ error: 'Catalog unavailable' });
+      }
+      const { collection, doc, getDoc, getDocs, query, where, limit } =
+        await import('firebase/firestore');
+      const slug = req.params.slug;
+      let product: any = null;
+      const bySlug = await getDocs(
+        query(collection(db, 'products'), where('slug', '==', slug), limit(1)),
+      );
+      if (!bySlug.empty) {
+        const d = bySlug.docs[0];
+        product = { ...(d.data() as any), id: d.id };
+      } else {
+        const byId = await getDoc(doc(db, 'products', slug));
+        if (byId.exists()) product = { ...(byId.data() as any), id: byId.id };
+      }
+      if (!product || product.published !== true) {
+        return res.status(404).json({ error: 'Product not found' });
+      }
+      delete product.updatedAt;
+      res.setHeader(
+        'Cache-Control',
+        'public, max-age=300, s-maxage=7200, stale-while-revalidate=86400',
+      );
+      res.json({ product });
+    } catch (e) {
+      console.error('Product fetch failed:', e);
+      res.status(500).json({ error: 'Catalog unavailable' });
+    }
+  });
+
   // Account cleanup route (trusted backend workflow)
   app.post("/api/delete-account-cleanup", async (req, res) => {
     try {
@@ -359,30 +419,8 @@ export const app = express();
 
 
 
-  app.post("/api/generate-product-content", async (req, res) => {
+  app.post("/api/generate-product-content", adminApiLimiter, requireAdminOrEditor, async (req, res) => {
     try {
-      // Role & permissions check: Only admin and editor users can generate AI content
-      const authHeader = req.headers.authorization;
-      if (authHeader && authHeader.startsWith('Bearer ')) {
-        const idToken = authHeader.split('Bearer ')[1];
-        try {
-          const adminAuth = await getAdminAuth();
-          if (adminAuth) {
-            const decoded = await adminAuth.verifyIdToken(idToken);
-            const role = await getUserRole(idToken, decoded.uid, decoded.email);
-            if (role === 'shopper') {
-              return res.status(403).json({
-                success: false,
-                errorCategory: 'PERMISSION_DENIED',
-                message: "Forbidden: Admin or Editor role required to access AI Copilot",
-              });
-            }
-          }
-        } catch (authErr: any) {
-          console.warn("[AUTH] Token check non-blocking warning:", authErr?.message || authErr);
-        }
-      }
-
       const {
         brand = '',
         title = '',
@@ -534,26 +572,8 @@ Return ONLY valid JSON. Do not include extra conversational text.`;
     }
   });
 
-  app.get("/api/dump-products", async (req, res) => {
-    try {
-      if (!firebaseConfig) {
-        return res.json([]);
-      }
-      const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents/products?key=${firebaseConfig.apiKey}`;
-      const response = await fetch(url);
-      const json: any = await response.json();
-      const products = (json.documents || []).map((d: any) => ({
-        id: d.name.split('/').pop(),
-        fields: d.fields,
-      }));
-      res.json(products);
-    } catch(e: any) {
-      res.status(500).json({ error: e?.toString() });
-    }
-  });
-
   // Product metadata fetching endpoint (invoked by Admin Dashboard & Bulk Import)
-  app.post("/api/fetch-product", async (req, res) => {
+  app.post("/api/fetch-product", adminApiLimiter, requireAdminOrEditor, async (req, res) => {
     try {
       const { url, merchantId } = req.body || {};
 
@@ -616,9 +636,7 @@ Return ONLY valid JSON. Do not include extra conversational text.`;
 
   // Production Robots.txt endpoint
   app.get('/robots.txt', (req, res) => {
-    const proto = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-    const host = req.headers['host'] || 'findora.in';
-    const sitemapUrl = `${proto}://${host}/sitemap.xml`;
+    const sitemapUrl = 'https://findora-one.vercel.app/sitemap.xml';
 
     res.type('text/plain');
     res.setHeader('Cache-Control', 'public, max-age=86400');
@@ -669,19 +687,20 @@ Sitemap: ${sitemapUrl}
   app.get('/sitemap.xml', async (req, res) => {
     try {
       const proto = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-      const host = req.headers['host'] || 'findora.in';
-      const baseUrl = `${proto}://${host}`;
+      // Canonical origin is fixed until a custom domain is decided;
+      // trusting the Host header lets cached sitemaps poison URLs.
+      const baseUrl = 'https://findora-one.vercel.app';
       const now = new Date().toISOString().split('T')[0];
 
       const db = await getFeedDb();
       if (!db) {
         return res.status(500).type('text/plain').send('Sitemap unavailable');
       }
-      const { collection, getDocs } = await import('firebase/firestore');
-      const prodSnap = await getDocs(collection(db, 'products'));
+      const { collection, getDocs, query, where } = await import('firebase/firestore');
+      const prodSnap = await getDocs(query(collection(db, 'products'), where('published', '==', true)));
       const products = prodSnap.docs
         .map((d: any) => ({ id: d.id, ...(d.data() as any) }))
-        .filter((p: any) => p.published !== false && (p.slug || p.id));
+        .filter((p: any) => p.published === true && (p.slug || p.id));
 
       // Slug rule must match slugifyCategoryLabel in src/utils/categories.ts:
       // "&" is dropped, anything non-alphanumeric becomes "-".
@@ -808,9 +827,9 @@ ${allUrls
       if (!db) {
         return res.status(500).type('text/plain').send('Catalog feed unavailable');
       }
-      const { collection, getDocs } = await import('firebase/firestore');
+      const { collection, getDocs, query, where } = await import('firebase/firestore');
       const [prodSnap, offerSnap] = await Promise.all([
-        getDocs(collection(db, 'products')),
+        getDocs(query(collection(db, 'products'), where('published', '==', true))),
         getDocs(collection(db, 'offers')),
       ]);
       // Primary offer per product, same rule as the storefront
@@ -822,9 +841,7 @@ ${allUrls
           offersByProduct.set(o.productId, o);
         }
       });
-      const proto = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-      const host = req.headers['host'] || 'findora-one.vercel.app';
-      const baseUrl = `${proto}://${host}`;
+      const baseUrl = 'https://findora-one.vercel.app';
       const rows: string[] = [];
       let skipped = 0;
       prodSnap.forEach((d: any) => {

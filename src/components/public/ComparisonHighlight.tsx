@@ -50,7 +50,7 @@ export const ComparisonHighlight: React.FC<ComparisonHighlightProps> = ({ onNavi
                 Compare Top Picks Side-by-Side
               </h2>
               <p className="text-slate-500 text-sm sm:text-base mt-2 max-w-xl">
-                Two of the priciest picks in our biggest category, with their verified Amazon India prices. Open the comparison tool to line up any products you like.
+                Two of the priciest picks in our biggest category, with their stored Amazon India prices. Open the comparison tool to line up any products you like.
               </p>
             </div>
 
@@ -107,7 +107,7 @@ export const ComparisonHighlight: React.FC<ComparisonHighlightProps> = ({ onNavi
 
                   <div className="hidden sm:block text-xs text-slate-600 border-t border-slate-200/80 pt-4">
                     <p className="line-clamp-2 leading-relaxed">
-                      {p.shortDescription || 'Verified product with a checked Amazon India price.'}
+                      {p.shortDescription || 'Budget pick with a stored Amazon India price.'}
                     </p>
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export const ComparisonHighlight: React.FC<ComparisonHighlightProps> = ({ onNavi
                 <div className="mt-5 pt-4 border-t border-slate-200/80 flex items-center justify-between">
                   <span className="inline-flex items-center gap-1 text-xs text-slate-600 font-medium">
                     <ShieldCheck className="w-3.5 h-3.5 text-black" />
-                    Verified Amazon India offer
+                    Amazon India offer
                   </span>
                   <button
                     onClick={() => onNavigate(`/product/${p.slug}`)}

@@ -18,10 +18,10 @@ function escapeHtml(value: unknown): string {
     .replace(/'/g, '&#39;');
 }
 
-function baseUrl(req: any): string {
-  const proto = req.headers['x-forwarded-proto'] || (req.secure ? 'https' : 'http');
-  const host = req.headers.host || 'findora-one.vercel.app';
-  return `${proto}://${host}`;
+function baseUrl(_req: any): string {
+  // Fixed canonical origin until a custom domain is decided; the
+  // Host header must not poison canonical/share URLs in cache.
+  return 'https://findora-one.vercel.app';
 }
 
 function shareUrl(base: string, path: string, campaign: string, source: string): string {
@@ -270,9 +270,9 @@ async function loadCollectionProducts(
 ): Promise<CollectionProduct[]> {
   const db = await getFeedDb();
   if (!db) return [];
-  const { collection: firestoreCollection, getDocs } = await import('firebase/firestore');
+  const { collection: firestoreCollection, getDocs, query, where } = await import('firebase/firestore');
   const [productSnap, offerSnap] = await Promise.all([
-    getDocs(firestoreCollection(db, 'products')),
+    getDocs(query(firestoreCollection(db, 'products'), where('published', '==', true))),
     getDocs(firestoreCollection(db, 'offers')),
   ]);
 

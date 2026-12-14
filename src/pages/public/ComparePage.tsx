@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Scale,
   Plus,
@@ -28,6 +28,15 @@ export const ComparePage: React.FC<ComparePageProps> = ({ onNavigate }) => {
 
   const compareProducts = store.getCompareList();
   const allProducts = store.getAllProductsWithPrices(true);
+
+  // Catalogue is lite; pull full copy/specs for compared products.
+  const compareKey = compareProducts.map((p) => p.slug || p.id).join(',');
+  useEffect(() => {
+    compareKey.split(',').filter(Boolean).forEach((slug) => {
+      store.ensureFullProduct(slug);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [compareKey]);
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [modalSearch, setModalSearch] = useState('');
@@ -76,7 +85,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ onNavigate }) => {
             Compare Products Side-by-Side
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
-            Compare verified Amazon India prices and key details for up to 4 products.
+            Compare stored Amazon India prices and key details for up to 4 products.
           </p>
         </div>
 
@@ -110,7 +119,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ onNavigate }) => {
           </div>
           <h3 className="text-xl font-bold text-slate-900 mb-2">No products in comparison</h3>
           <p className="text-sm text-slate-600 max-w-md mx-auto mb-6">
-            Add 2 to 4 products to compare their lowest store prices, detailed hardware specs, and pros & cons side-by-side.
+            Add 2 to 4 products to compare their stored Amazon India prices, detailed hardware specs, and pros & cons side-by-side.
           </p>
           <button
             onClick={() => onNavigate('/products')}
@@ -175,7 +184,7 @@ export const ComparePage: React.FC<ComparePageProps> = ({ onNavigate }) => {
                       <a
                         href={product.offers[0].affiliateUrl.startsWith('http') ? product.offers[0].affiliateUrl : `https://${product.offers[0].affiliateUrl}`}
                         target="_blank"
-                        rel="noopener noreferrer"
+                        rel="sponsored noopener noreferrer"
                         onClick={(e) => {
                           e.stopPropagation();
                           try {

@@ -9,7 +9,7 @@ export const StoreBannerStrip: React.FC<StoreBannerStripProps> = ({ onNavigate }
   // NOTE: Findora currently lists Amazon India only. Other stores are NOT tracked
   // yet — do not re-add them here until a real offer feed exists for each one.
   const brands = [
-    { name: 'Amazon', badge: 'Verified Offers', color: 'bg-black', text: 'text-white' },
+    { name: 'Amazon', badge: 'Amazon India', color: 'bg-black', text: 'text-white' },
   ];
 
   return (
@@ -20,13 +20,13 @@ export const StoreBannerStrip: React.FC<StoreBannerStripProps> = ({ onNavigate }
           <div>
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-black uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5 text-black" />
-              <span>One Store, Verified Deals</span>
+              <span>One Store, Budget Deals</span>
             </div>
             <h3 className="text-3xl sm:text-4xl font-extrabold uppercase text-black tracking-tight">
-              Top Picks. Verified Prices. All in One Place.
+              Top Picks. Stored Prices. All in One Place.
             </h3>
             <p className="text-sm sm:text-base text-slate-500 mt-2 max-w-xl">
-              Every product links to one verified Amazon India offer — checked by our team, with the price and last-verified date shown.
+              Every product links to one Amazon India offer. Prices are stored snapshots — confirm the current price on Amazon before buying.
             </p>
           </div>
 

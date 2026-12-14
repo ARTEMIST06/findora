@@ -187,7 +187,7 @@ export const LiveEngine: React.FC<LiveEngineProps> = ({
           <span>Findora Spotlight</span>
           <span className="flex items-center gap-1 text-slate-600">
             <ShieldCheck className="w-3.5 h-3.5 text-black" />
-            Verified Amazon India offers
+            Amazon India offers
           </span>
         </div>
       </div>
@@ -370,7 +370,7 @@ export const LiveEngine: React.FC<LiveEngineProps> = ({
                 <div className="flex items-center gap-1.5 flex-wrap min-w-0">
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-black text-[10px] font-semibold text-white border border-black">
                     <ShieldCheck className="w-3 h-3 text-white" />
-                    Amazon India · Verified offer
+                    Amazon India offer
                   </span>
                 </div>
 

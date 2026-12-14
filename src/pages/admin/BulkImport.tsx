@@ -164,9 +164,11 @@ export function BulkImport() {
       if (isValid) {
         // Attempt to fetch from API
         try {
+          const { auth } = await import('../../lib/firebase');
+          const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : '';
           const res = await fetch('/api/fetch-product', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
             body: JSON.stringify({ url: productUrl, merchantId })
           });
           const data = await res.json();

@@ -43,12 +43,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-2 space-y-4">
             <Logo variant="light" size="lg" showTagline={true} onClick={() => onNavigate('/')} />
             <p className="text-sm text-white/60 leading-relaxed max-w-sm pt-2">
-              Findora is an independent product discovery platform. We list one verified Amazon India
+              Findora is an independent product discovery platform. We list one Amazon India
               offer per product and show when it was last checked, so you know what you are paying for.
             </p>
             <div className="pt-2 flex items-center gap-2 text-xs text-white/80">
               <ShieldCheck className="w-4 h-4 text-white shrink-0" />
-              <span>100% Unbiased Price Tracking • Zero Added Markup</span>
+              <span>Independent picks • Zero Added Markup</span>
             </div>
           </div>
 
@@ -181,22 +181,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Contact Support
                 </button>
               </li>
-              <li>
-                <button
-                  onClick={() => onNavigate('/admin')}
-                  className="hover:text-white transition-colors text-xs text-white/50 pt-1 block"
-                >
-                  Admin Portal →
-                </button>
-              </li>
             </ul>
           </div>
 
           {/* Column 3: Newsletter Alert */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Price Drop Alerts</h4>
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Findora Newsletter</h4>
             <p className="text-xs text-white/60">
-              Get notified when products across tech, home, fashion and more hit their lowest recorded prices.
+              Budget finds and buying guides for students and smart shoppers. No spam.
             </p>
             {subscribed ? (
               <div className="flex items-center gap-2 text-xs text-white bg-white/10 border border-white/20 p-3 rounded-none">
@@ -234,14 +226,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="w-2 h-2 rounded-full bg-white inline-block"></span>
             <span>Findora Transparent Affiliate Disclosure</span>
           </p>
-          Findora is a free, independent product discovery platform. When you click on links to Amazon India and make a qualifying purchase, Findora may earn an affiliate commission at zero additional cost to you. Prices and availability are checked by our editorial team and shown with their last-verified date. All product ratings, benchmarks, and "Why Findora Picked It" analyses represent independent editorial verdicts.
+          Findora is a free, independent product discovery platform. When you click on links to Amazon India and make a qualifying purchase, Findora may earn an affiliate commission at zero additional cost to you. Prices shown are stored snapshots and can change on Amazon — always confirm the current price, delivery and return terms before buying.
         </div>
 
         {/* Bottom copyright & attribution */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <p>© {new Date().getFullYear()} Findora. We search. You shop.</p>
           <div className="flex items-center gap-4">
-            <span className="text-white/50">Verified Amazon Deals</span>
+            <span className="text-white/50">Amazon India Deals</span>
             <span>•</span>
             <button onClick={() => onNavigate('/affiliate-disclosure')} className="hover:text-white">
               Affiliate Disclosure

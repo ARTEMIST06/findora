@@ -363,9 +363,93 @@ class FindoraStore {
     this.init();
   }
 
+  private firebaseStarted = false;
+
+  // PUBLIC CATALOGUE: loaded from the CDN-cached /api/catalog JSON
+  // instead of three full-collection Firestore listeners. The old
+  // listeners cost ~2,400 document reads per new visitor, so ~20 new
+  // visitors/day exhausted the Spark plan's 50k reads/day quota and
+  // the catalogue stopped loading. The API route reads Firestore once
+  // per cache window (2h edge cache) no matter how many visitors
+  // arrive. This fetch starts immediately at store init — it used to
+  // wait for the Firebase SDK chunks (~900KB of JS) to download and
+  // parse first, which delayed every product on the page behind code
+  // shoppers do not need to see products.
+  private async loadCatalogueFromApi() {
+    try {
+      const res = await fetch('/api/catalog');
+      if (!res.ok) throw new Error(`catalog ${res.status}`);
+      const data = await res.json();
+      if (Array.isArray(data.products) && data.products.length > 0) {
+        this.products = data.products as Product[];
+      }
+      if (Array.isArray(data.offers)) this.offers = data.offers as PriceOffer[];
+      if (Array.isArray(data.stores) && data.stores.length > 0) this.stores = data.stores as Store[];
+      // First live catalogue received — the store may have started
+      // from a stale localStorage cache; UI must not show cached
+      // counts as live until this fires.
+      this.productsSynced = true;
+      notifyChange();
+    } catch (e) {
+      // Fallback: one-time Firestore reads (not live listeners) so
+      // the site still loads if the API route is down.
+      console.warn('Catalog API failed, falling back to Firestore reads:', e);
+      try {
+        const [{ db }, { collection, getDocs }] = await Promise.all([
+          import('../lib/firebase'),
+          import('firebase/firestore'),
+        ]);
+        const [prodSnap, offerSnap, storeSnap] = await Promise.all([
+          getDocs(collection(db, 'products')),
+          getDocs(collection(db, 'offers')),
+          getDocs(collection(db, 'stores')),
+        ]);
+        const published = prodSnap.docs
+          .map(d => ({ ...d.data(), id: d.id } as Product))
+          .filter(p => (p as any).published === true);
+        if (published.length > 0) this.products = published;
+        const publishedIds = new Set(published.map(p => p.id));
+        this.offers = offerSnap.docs
+          .map(d => ({ ...d.data(), id: d.id } as PriceOffer))
+          .filter(o => publishedIds.has(o.productId));
+        if (!storeSnap.empty) this.stores = storeSnap.docs.map(d => ({ ...d.data(), id: d.id } as Store));
+        this.productsSynced = true;
+        notifyChange();
+      } catch (e2) {
+        console.error('Catalog fallback failed:', e2);
+      }
+    }
+  }
+
+  // Firebase (auth + Firestore SDK) is only needed for sign-in state,
+  // wishlist sync and admin listeners — not to render the shop. On
+  // shopper pages it loads at idle or on first interaction, whichever
+  // comes first, so its ~900KB of JS stays off the critical path.
+  // Account/admin routes load it immediately.
+  private scheduleFirebase() {
+    if (typeof window === 'undefined' || this.firebaseStarted) return;
+    const path = window.location.pathname;
+    const needsAuthNow =
+      path.startsWith('/admin') || path === '/login' ||
+      path === '/signup' || path === '/profile';
+    if (needsAuthNow) {
+      this.initFirebase();
+      return;
+    }
+    const start = () => this.initFirebase();
+    window.addEventListener('pointerdown', start, { once: true, passive: true });
+    window.addEventListener('keydown', start, { once: true });
+    const ric = (window as any).requestIdleCallback as
+      | ((cb: () => void, opts?: { timeout: number }) => void)
+      | undefined;
+    if (ric) ric(start, { timeout: 1500 });
+    else window.setTimeout(start, 1200);
+  }
+
   private initFirebase() {
-    if (typeof window === 'undefined') return;
-    
+    if (typeof window === 'undefined' || this.firebaseStarted) return;
+    this.firebaseStarted = true;
+
     // Lazy imports, fetched IN PARALLEL instead of one nested chain:
     // the serial chain made auth resolve seconds later on cold loads,
     // so the navbar showed "Sign In" to logged-in users.
@@ -374,59 +458,6 @@ class FindoraStore {
       import('firebase/firestore'),
       import('firebase/auth'),
     ]).then(([{ db, auth }, { collection, onSnapshot, doc, getDoc, setDoc }, { onAuthStateChanged }]) => {
-      
-      // PUBLIC CATALOGUE: loaded from the CDN-cached /api/catalog JSON
-      // instead of three full-collection Firestore listeners. The old
-      // listeners cost ~2,400 document reads per new visitor (1,200+
-      // products + 1,200+ offers), so ~20 new visitors/day exhausted
-      // the Spark plan's 50k reads/day quota and the catalogue stopped
-      // loading. The API route reads Firestore once per cache window
-      // (2h edge cache) no matter how many visitors arrive — visitor
-      // count no longer touches the read quota. Admin/editor sessions
-      // still get the live listeners below (they need drafts + realtime).
-      const loadCatalogueFromApi = async () => {
-        try {
-          const res = await fetch('/api/catalog');
-          if (!res.ok) throw new Error(`catalog ${res.status}`);
-          const data = await res.json();
-          if (Array.isArray(data.products) && data.products.length > 0) {
-            this.products = data.products as Product[];
-          }
-          if (Array.isArray(data.offers)) this.offers = data.offers as PriceOffer[];
-          if (Array.isArray(data.stores) && data.stores.length > 0) this.stores = data.stores as Store[];
-          // First live catalogue received — the store may have started
-          // from a stale localStorage cache; UI must not show cached
-          // counts as live until this fires.
-          this.productsSynced = true;
-          notifyChange();
-        } catch (e) {
-          // Fallback: one-time Firestore reads (not live listeners) so
-          // the site still loads if the API route is down.
-          console.warn('Catalog API failed, falling back to Firestore reads:', e);
-          try {
-            const { getDocs } = await import('firebase/firestore');
-            const [prodSnap, offerSnap, storeSnap] = await Promise.all([
-              getDocs(collection(db, 'products')),
-              getDocs(collection(db, 'offers')),
-              getDocs(collection(db, 'stores')),
-            ]);
-            const published = prodSnap.docs
-              .map(d => ({ ...d.data(), id: d.id } as Product))
-              .filter(p => (p as any).published !== false);
-            if (published.length > 0) this.products = published;
-            const publishedIds = new Set(published.map(p => p.id));
-            this.offers = offerSnap.docs
-              .map(d => ({ ...d.data(), id: d.id } as PriceOffer))
-              .filter(o => publishedIds.has(o.productId));
-            if (!storeSnap.empty) this.stores = storeSnap.docs.map(d => ({ ...d.data(), id: d.id } as Store));
-            this.productsSynced = true;
-            notifyChange();
-          } catch (e2) {
-            console.error('Catalog fallback failed:', e2);
-          }
-        }
-      };
-      loadCatalogueFromApi();
 
       // ADMIN LIVE LISTENERS: attached only after an admin/editor
       // sign-in (see the auth handler). Admin needs drafts + realtime
@@ -476,9 +507,8 @@ class FindoraStore {
           // used for day-to-day affiliate work.
           const isBootstrappedAdmin =
             emailLower === 'findorame@gmail.com' ||
-            emailLower === 'aryasingh2366@gmail.com' ||
-            emailLower === 'admin@findora.com';
-          const isBootstrappedEditor = emailLower === 'editor@findora.com';
+            emailLower === 'aryasingh2366@gmail.com';
+          const isBootstrappedEditor = false;
           const targetRole = isBootstrappedAdmin ? 'admin' : (isBootstrappedEditor ? 'editor' : 'shopper');
 
           const userRef = doc(db, 'users', user.uid);
@@ -600,8 +630,9 @@ class FindoraStore {
     this.stores = getFromStorage(STORAGE_KEYS.STORES, INITIAL_STORES.filter(s => s.id === 'store-amazon'));
     this.offers = getFromStorage(STORAGE_KEYS.OFFERS, INITIAL_PRICE_OFFERS.filter(o => o.storeId === 'store-amazon'));
     
-    // Initialize real-time Firebase sync
-    this.initFirebase();
+    // Catalogue first (critical path), Firebase deferred (see above).
+    this.loadCatalogueFromApi();
+    this.scheduleFirebase();
   }
 
   // --- PRODUCTS ---
@@ -617,11 +648,22 @@ class FindoraStore {
 
   getProductBySlug(slug: string): Product | undefined {
     return this.products.find((p) => p.slug === slug || p.id === slug);
-  }getProductWithPrices(idOrSlug: string): ProductWithPrices | undefined {
+  }getProductWithPrices(
+    idOrSlug: string,
+    offersByProduct?: Map<string, PriceOffer[]>,
+  ): ProductWithPrices | undefined {
     const product = this.getProductBySlug(idOrSlug) || this.getProductById(idOrSlug);
     if (!product) return undefined;
+    return this.buildProductWithPrices(product, offersByProduct);
+  }
 
-    const allOffers = this.offers.filter((o) => o.productId === product.id);
+  private buildProductWithPrices(
+    product: Product,
+    offersByProduct?: Map<string, PriceOffer[]>,
+  ): ProductWithPrices {
+    const allOffers = offersByProduct
+      ? offersByProduct.get(product.id) ?? []
+      : this.offers.filter((o) => o.productId === product.id);
 
     // Filter valid offers. Availability arrives in mixed case from CSV
     // imports ('InStock' vs 'in_stock'), so compare case-insensitively —
@@ -652,9 +694,14 @@ class FindoraStore {
       ? this.stores.find((s) => s.id === productOffers[0].storeId)
       : undefined;
 
+    const sortedOffers = [...allOffers].sort((a, b) => {
+      const rank = (o: PriceOffer) =>
+        isAvailable(o.availability) && o.price != null && o.price > 0 ? 0 : 1;
+      return rank(a) - rank(b) || (a.price ?? Infinity) - (b.price ?? Infinity);
+    });
     return {
       ...product,
-      offers: allOffers, // Return all offers including out of stock
+      offers: sortedOffers, // available cheapest first; offers[0] = best offer
       lowestPrice,
       highestPrice,
       maxDiscountPercent: maxDiscountPercent > 0 ? maxDiscountPercent : undefined,
@@ -669,9 +716,78 @@ class FindoraStore {
     return this.productsSynced;
   }
 
+  private fullProductFetches = new Set<string>();
+
+  // The public catalogue is lite (no long-form copy). Detail/compare
+  // pages call this to merge the full record for one product.
+  async ensureFullProduct(idOrSlug: string): Promise<void> {
+    const existing = this.getProductBySlug(idOrSlug) || this.getProductById(idOrSlug);
+    if (existing && (existing.whyFindora || existing.shortDescription)) return;
+    if (this.fullProductFetches.has(idOrSlug)) return;
+    this.fullProductFetches.add(idOrSlug);
+    try {
+      const res = await fetch(`/api/product/${encodeURIComponent(idOrSlug)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const full = data?.product as Product | undefined;
+      if (!full?.id) return;
+      const idx = this.products.findIndex((p) => p.id === full.id);
+      if (idx >= 0) {
+        const next = this.products.slice();
+        next[idx] = { ...next[idx], ...full };
+        this.products = next;
+      } else {
+        this.products = [full, ...this.products];
+      }
+      notifyChange();
+    } catch {
+      // Lite record still renders price/image/buy button; copy is
+      // progressive enhancement, never a blocker.
+    } finally {
+      this.fullProductFetches.delete(idOrSlug);
+    }
+  }
+
+  private allWithPricesCache: {
+    version: number;
+    products: Product[];
+    offers: PriceOffer[];
+    published: ProductWithPrices[] | null;
+    all: ProductWithPrices[] | null;
+  } | null = null;
+
   getAllProductsWithPrices(onlyPublished = true): ProductWithPrices[] {
-    const prods = this.getProducts(onlyPublished);
-    return prods.map((p) => this.getProductWithPrices(p.id)!);
+    const cache = this.allWithPricesCache;
+    if (
+      cache &&
+      cache.version === storeVersion &&
+      cache.products === this.products &&
+      cache.offers === this.offers
+    ) {
+      const hit = onlyPublished ? cache.published : cache.all;
+      // Shallow copy so callers sorting/slicing can never mutate the cache.
+      if (hit) return hit.slice();
+    } else {
+      this.allWithPricesCache = {
+        version: storeVersion,
+        products: this.products,
+        offers: this.offers,
+        published: null,
+        all: null,
+      };
+    }
+    const offersByProduct = new Map<string, PriceOffer[]>();
+    for (const offer of this.offers) {
+      const list = offersByProduct.get(offer.productId);
+      if (list) list.push(offer);
+      else offersByProduct.set(offer.productId, [offer]);
+    }
+    const result = this.getProducts(onlyPublished).map((p) =>
+      this.buildProductWithPrices(p, offersByProduct),
+    );
+    if (onlyPublished) this.allWithPricesCache!.published = result;
+    else this.allWithPricesCache!.all = result;
+    return result.slice();
   }
 
   async addProduct(product: Omit<Product, 'id' | 'createdAt' | 'updatedAt'>): Promise<Product> {

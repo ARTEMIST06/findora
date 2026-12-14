@@ -22,7 +22,7 @@ export const DealsPage: React.FC<DealsPageProps> = ({ onNavigate }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
       <SEOHead
         title="Best Deals & Biggest Discounts | Findora"
-        description="Biggest discounts vs MRP on Amazon India — earbuds, fashion, home & kitchen, appliances and more, checked by the Findora team."
+        description="Biggest discounts vs MRP on Amazon India — earbuds, fashion, home & kitchen, appliances and more, with stored prices — confirm on Amazon."
         canonicalPath="/deals"
         breadcrumbs={[
           { name: 'Home', url: '/' },

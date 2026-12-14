@@ -182,7 +182,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const categoryName = isCategoryPage ? categoryNameForSlug(allProducts, initialCategory) : '';
 
   let seoTitle = 'Explore & Compare Products | Findora';
-  let seoDescription = 'Browse verified Amazon India prices for earbuds, fashion, home & kitchen, appliances, watches and more — one checked offer per product.';
+  let seoDescription = 'Browse stored Amazon India prices for earbuds, fashion, home & kitchen, appliances, watches and more — one Amazon India offer per product.';
   let canonicalPath = '/products';
   let isNoIndex = false;
   let breadcrumbs: Array<{ name: string; url: string }> = [
@@ -199,7 +199,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
     breadcrumbs.push({ name: `Search: ${q}`, url: `/search?q=${encodeURIComponent(q)}` });
   } else if (isCategoryPage) {
     seoTitle = `Best ${categoryName} Price Comparison & Deals | Findora`;
-    seoDescription = `Browse verified Amazon India deals for ${categoryName.toLowerCase()} on Findora — one checked offer per product, with the price and last-verified date shown.`;
+    seoDescription = `Browse Amazon India deals for ${categoryName.toLowerCase()} on Findora — one Amazon India offer per product, with stored prices shown.`;
     canonicalPath = `/category/${initialCategory}`;
     isNoIndex = false;
     breadcrumbs = [
@@ -237,7 +237,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
             {liveSynced ? (
-              <>Showing <strong className="text-slate-900 font-bold">{filteredProducts.length}</strong> verified products on Amazon India</>
+              <>Showing <strong className="text-slate-900 font-bold">{filteredProducts.length}</strong> products on Amazon India</>
             ) : (
               'Loading the live catalogue…'
             )}
@@ -391,15 +391,15 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             </div>
             <input
               type="range"
-              min={10000}
+              min={199}
               max={300000}
-              step={5000}
+              step={100}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
               className="w-full accent-black"
             />
             <div className="flex justify-between text-[10px] text-slate-600">
-              <span>₹10,000</span>
+              <span>₹199</span>
               <span>₹3,00,000+</span>
             </div>
           </div>

@@ -31,7 +31,7 @@ export const RecentlyAdded: React.FC<RecentlyAddedProps> = ({ onNavigate }) => {
             Newly Discovered Products
           </h2>
           <p className="text-sm sm:text-base text-slate-500 mt-2">
-            Freshly indexed prices and specs, with verified Amazon India offers.
+            Fresh additions to the catalogue, with stored Amazon India prices.
           </p>
         </div>
         <button

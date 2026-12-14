@@ -16,7 +16,7 @@ const LEGAL_SEO_CONFIG: Record<
 > = {
   about: {
     title: 'About Us | Findora',
-    desc: 'Learn what Findora is, who runs it, and how its verified Amazon India listings work.',
+    desc: 'Learn what Findora is, who runs it, and how its Amazon India listings work.',
     canonical: '/about',
     breadcrumbTitle: 'About Findora',
   },
@@ -145,8 +145,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ page, onNavigate }) => {
               Findora is a product-discovery site for India. We find the best products, verify them on Amazon India, and send you straight there to buy — no store, no checkout, no confusion.
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
-              <span className="px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-black text-xs font-bold">{store.hasLiveProducts() ? `${store.getProducts(true).length} verified products` : '592 verified products'}</span>
-              <span className="px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-black text-xs font-bold">{store.hasLiveProducts() ? `${deriveCategories(store.getProducts(true)).length} categories` : '75 categories'}</span>
+              <span className="px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-black text-xs font-bold">{store.hasLiveProducts() ? `${store.getProducts(true).length} products listed` : 'Products listed'}</span>
+              <span className="px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-black text-xs font-bold">{store.hasLiveProducts() ? `${deriveCategories(store.getProducts(true)).length} categories` : 'Categories'}</span>
               <span className="px-3 py-1.5 rounded-full bg-black/5 border border-black/10 text-black text-xs font-bold">1 store: Amazon India</span>
             </div>
           </div>
@@ -195,7 +195,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ page, onNavigate }) => {
               <strong className="text-slate-900">Arya Singh — Founder &amp; CEO.</strong> Findora is run by Arya Singh, a computer applications (BCA) student at Galgotias University in India. He started Findora because choosing the right product online felt like guesswork — and he wanted a straight answer for himself and for other students and budget buyers.
             </p>
             <p>
-              Findora is run entirely by Arya — he handles the research, the catalogue, and the website himself. No investors, no office, no sponsors — just a student building something useful, one verified product at a time.
+              Findora is run entirely by Arya — he handles the research, the catalogue, and the website himself. No investors, no office, no sponsors — just a student building something useful, one product at a time.
             </p>
             <p className="flex items-center gap-2">
               <Mail className="w-4 h-4 text-black" />
@@ -461,7 +461,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ page, onNavigate }) => {
 
             <h3 className="text-lg font-bold text-slate-900 pt-4">2. Pricing & Availability Disclaimer</h3>
             <p>
-              While Findora utilizes automated backend synchronization (via editorial tools and data fetching endpoints) to keep merchant pricing updated in near real-time, <strong className="text-slate-900">we cannot guarantee the absolute accuracy of prices or inventory.</strong> Prices, promotional vouchers, shipping costs, and inventory availability are controlled directly by merchants and are subject to immediate change without notice. The final price and terms of sale are determined strictly on the merchant's checkout page.
+              Prices on Findora are stored snapshots from when a listing was added or last reviewed, not live prices, <strong className="text-slate-900">we cannot guarantee the absolute accuracy of prices or inventory.</strong> Prices, promotional vouchers, shipping costs, and inventory availability are controlled directly by merchants and are subject to immediate change without notice. The final price and terms of sale are determined strictly on the merchant's checkout page.
             </p>
 
             <h3 className="text-lg font-bold text-slate-900 pt-4">3. No Guarantees on Fulfillment</h3>

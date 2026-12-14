@@ -77,7 +77,7 @@ export const TrendingProducts: React.FC<TrendingProductsProps> = ({ onNavigate }
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
           <div>
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
-              Most clicked right now
+              Popular picks
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase text-black tracking-tight">
               Trending Deals

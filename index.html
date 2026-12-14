@@ -23,7 +23,11 @@
     <meta name="p:domain_verify" content="4abf07da0e0808947700c434b68fa5c3" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://m.media-amazon.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Start the catalogue download before the JS bundle parses;
+         the store fetches this exact URL on init. -->
+    <link rel="preload" href="/api/catalog" as="fetch" crossorigin="anonymous">
   </head>
   <body class="bg-[#070B14] text-[#F1F5F9] font-['Plus_Jakarta_Sans',sans-serif] antialiased selection:bg-blue-600 selection:text-white">
     <div id="root"></div>

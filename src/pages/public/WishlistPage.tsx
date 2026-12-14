@@ -41,7 +41,7 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ onNavigate }) => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
       <SEOHead 
         title="Your Wishlist | Findora"
-        description="Monitor current lowest store prices for your favorite devices and buy when the time is right."
+        description="Keep your favourite products in one place and check the current price on Amazon when you are ready."
         canonicalPath="/wishlist"
         noIndex={true}
       />
@@ -54,7 +54,7 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ onNavigate }) => {
           Your Saved Products ({wishlistProducts.length})
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 mt-1">
-          Monitor current lowest store prices for your favorite devices and buy when the time is right.
+          Keep your favourite products in one place and check the current price on Amazon when you are ready.
         </p>
       </div>
 
@@ -142,7 +142,7 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ onNavigate }) => {
                   <a
                     href={product.offers[0].affiliateUrl.startsWith('http') ? product.offers[0].affiliateUrl : `https://${product.offers[0].affiliateUrl}`}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="sponsored noopener noreferrer"
                     onClick={() => {
                       try {
                         store.trackAffiliateClick(
