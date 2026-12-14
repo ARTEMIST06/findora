@@ -397,7 +397,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
                   {bestOffer?.lastUpdated && (
                     <p className="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1">
                       <Clock className="w-3 h-3 shrink-0" />
-                      <span>Price checked {formatRelativeTime(bestOffer.lastUpdated)} — verify on Amazon before buying</span>
+                      <span>Price stored {formatRelativeTime(bestOffer.lastUpdated)} — verify on Amazon before buying</span>
                     </p>
                   )}
                 </div>

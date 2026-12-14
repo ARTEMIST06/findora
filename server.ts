@@ -356,6 +356,16 @@ export const app = express();
         return res.status(404).json({ error: 'Product not found' });
       }
       delete product.updatedAt;
+      // Hundreds of batch imports stored internal sourcing notes
+      // (verification status, tracker URLs, sub-type tags) in
+      // whyFindora. That is admin working data, never shopper copy:
+      // replace it with a neutral listing line when detected.
+      const why = typeof product.whyFindora === 'string' ? product.whyFindora : '';
+      if (/Admin must verify|UNVERIFIED|Source tracker|Supports:|Sub-type:|pricehistory|two-source|image HEAD|variant trap/i.test(why)) {
+        product.whyFindora =
+          `${product.name} is listed on Findora${product.category ? ` in ${product.category}` : ''}. ` +
+          'Prices are stored snapshots — confirm the current price, delivery and return terms on Amazon India before buying.';
+      }
       res.setHeader(
         'Cache-Control',
         'public, max-age=300, s-maxage=7200, stale-while-revalidate=86400',
