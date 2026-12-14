@@ -597,6 +597,69 @@ export const guidePages: GuidePage[] = [
       { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
     ],
   },
+  {
+    slug: 'wedding-jewellery-under-499-india',
+    title: 'Wedding Jewellery Under ₹499: Kundan, Jhumkas and Sets That Photograph Well',
+    description:
+      'Budget wedding-guest jewellery under ₹499 for Indian outfits: kundan and pearl necklace sets, jhumkas, chokers and bangles, with finish, weight and skin-sensitivity checks before you order.',
+    eyebrow: 'Wedding jewellery',
+    intro:
+      'Wedding season does not need real gold to look finished. A kundan or pearl set, one pair of statement jhumkas, or a choker matched to your neckline does most of the work in photos — and imitation sets under ₹499 let you match a different outfit at every function. The catches are finish and comfort: plating that looks yellow in daylight, earrings too heavy for a four-hour function, and clasps that give up during the baraat.',
+    sections: [
+      {
+        heading: '1. Match the set to the neckline first',
+        body:
+          'A choker suits deep or wide necklines and blouses with heavy embroidery at the border. A longer necklace set works with high-neck blouses, kurtis and anarkalis where a choker would crowd the collar. If your outfit already has heavy work near the neck, skip the necklace and spend the budget on bigger earrings instead — one focal piece photographs better than three competing ones.',
+        bullets: [
+          'Deep neckline: choker or short kundan set.',
+          'High neck or heavy border: jhumkas and bangles, no necklace.',
+          'Saree with plain blouse: a full necklace-and-earrings set carries the look.',
+        ],
+      },
+      {
+        heading: '2. Kundan, pearl, oxidised or AD: pick by outfit colour',
+        body:
+          'Kundan and polki-style sets pair with red, maroon, green and other deep festive colours. Pearl sets soften pastel and ivory outfits and suit daytime functions. Oxidised silver suits cotton sarees, kurtis and indo-western looks, but can look dull against heavy silk. American-diamond (AD) sets read as evening sparkle and work best under reception lighting. Check whether the listing photos show the set on a model — flat-lay photos hide how large the pendant actually is.',
+      },
+      {
+        heading: '3. Weight and hooks decide whether you last the function',
+        body:
+          'Heavy jhumkas are the most common regret. Look for weight in the listing details, prefer push-back or screw-back closures over thin hooks for large earrings, and keep a pair of small studs in your bag as a backup. If your ears are sensitive, look for listings that mention nickel-free or hypoallergenic posts, and avoid wearing a brand-new set for the first time at the main function.',
+      },
+      {
+        heading: '4. Plating, storage and what \u201cgold-plated\u201d really means',
+        body:
+          'Budget sets are alloy with a plated finish, so the colour will change with sweat, perfume and storage. Spray perfume before wearing jewellery, not after. Store each set in its own pouch or zip bag, away from bathroom humidity, and wipe it dry after the function. Treat the discount percentage as decoration: compare the final price, the number of pieces in the set, and whether bangles or a maang tikka are actually included.',
+      },
+      {
+        heading: 'A sensible buying order',
+        body:
+          'Start with one versatile kundan or pearl set that matches two outfits, then add statement jhumkas, then bangles in a finish you already own. Order early enough to exchange a broken clasp before the function date. Prices on Findora are stored snapshots and can change, so use the wedding jewellery collection below as a shortlist and confirm the current price, set contents and delivery date on Amazon before ordering.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Can wedding jewellery under ₹499 look good in photos?',
+        answer:
+          'Yes, if the finish matches your outfit and the piece is sized right. Kundan and pearl sets photograph well under warm function lighting. Check model photos for pendant and earring size before ordering.',
+      },
+      {
+        question: 'How do I stop imitation jewellery from turning black?',
+        answer:
+          'Keep it away from perfume, sweat and humidity. Wear it after makeup and perfume, wipe it dry after use, and store each set separately in a pouch or zip bag.',
+      },
+      {
+        question: 'What should I check before ordering a jewellery set online?',
+        answer:
+          'The number of pieces included, earring closure type and weight, plating colour in daylight photos, and the delivery date against your function date.',
+      },
+    ],
+    relatedCollections: ['wedding-jewellery-under-499', 'gifts-under-499'],
+    relatedLinks: [
+      { label: 'Browse jewellery', path: '/category/jewellery' },
+      { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
+    ],
+  },
 ];
 
 export const collectionPages: CollectionPage[] = [
@@ -862,6 +925,7 @@ export const collectionPages: CollectionPage[] = [
       'small-room-decor-under-499-india',
       'how-to-spot-fake-amazon-discounts',
       'budget-earbuds-buying-guide-india',
+      'wedding-jewellery-under-499-india',
     ],
   },
   {
@@ -891,6 +955,10 @@ export const collectionPages: CollectionPage[] = [
       'wall clock',
       'showpiece',
       'home decor',
+      'planter',
+      'plant stand',
+      'planter stand',
+      'flower pot',
     ],
     excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'christmas', 'xmas', 'santa'],
     buyingTips: [
@@ -899,6 +967,40 @@ export const collectionPages: CollectionPage[] = [
       'In rented rooms, prefer adhesive hooks over drilling.',
     ],
     relatedGuides: ['small-room-decor-under-499-india', 'how-to-spot-fake-amazon-discounts'],
+  },
+  {
+    slug: 'wedding-jewellery-under-499',
+    title: 'Wedding Jewellery Under ₹499: Kundan Sets, Jhumkas & Chokers',
+    description:
+      'Wedding-guest jewellery under ₹499 for Indian outfits: kundan and pearl necklace sets, jhumkas, chokers, bangles and maang tikkas. Prices can change on Amazon.',
+    eyebrow: 'Wedding jewellery',
+    intro:
+      'Imitation sets that finish a wedding outfit without the gold bill: kundan and pearl necklace sets, statement jhumkas, chokers and bangles under ₹499. Check set contents, earring weight and closure type, and confirm the delivery date against your function before ordering.',
+    maxPrice: 499,
+    categories: ['Jewellery', 'Fashion'],
+    keywords: [
+      'kundan',
+      'necklace set',
+      'jewellery set',
+      'jhumka',
+      'choker',
+      'earrings',
+      'bangle',
+      'maang tikka',
+      'pearl necklace',
+      'oxidised',
+      'bridal',
+      'wedding jewellery',
+      'anklet',
+      'nose ring',
+    ],
+    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'men ', 'wallet', 'watch'],
+    buyingTips: [
+      'Check how many pieces the set actually includes before comparing prices.',
+      'Heavy jhumkas need push-back or screw-back closures for long functions.',
+      'Order early enough to exchange a broken clasp before the function date.',
+    ],
+    relatedGuides: ['wedding-jewellery-under-499-india', 'how-to-spot-fake-amazon-discounts'],
   },
 ];
 
