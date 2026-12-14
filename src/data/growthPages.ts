@@ -993,6 +993,12 @@ export const collectionPages: CollectionPage[] = [
       'wedding jewellery',
       'anklet',
       'nose ring',
+      'necklace',
+      'jhumki',
+      'earring',
+      'bracelet',
+      'pendant',
+      'mangalsutra',
     ],
     excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'men ', 'wallet', 'watch'],
     buyingTips: [
