@@ -30,8 +30,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
         {/* Eyebrow — live catalogue size, plain grey caps (no pill) */}
         <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4 sm:mb-6">
           {liveSynced && liveCount > 0
-            ? `${liveCount}+ verified products · Amazon India`
-            : 'Verified Amazon India deals'}
+            ? `${liveCount}+ products listed · Amazon India`
+            : 'Amazon India deals'}
         </p>
 
         {/* Giant editorial headline — Findora's tagline */}
@@ -43,7 +43,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate }) => {
 
         {/* One small grey subline */}
         <p className="text-sm sm:text-base text-slate-500 max-w-xl mb-6 sm:mb-8 leading-relaxed">
-          Discover the best products, check verified Amazon India prices and buy with confidence — all in one place.
+          Discover the best products, check stored Amazon India prices and buy with confidence — all in one place.
         </p>
 
         {/* One large search — the site's core action */}

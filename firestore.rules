@@ -16,13 +16,12 @@ service cloud.firestore {
     function isBootstrappedAdmin() {
       return isAuthenticated() && (
         request.auth.token.email == 'aryasingh2366@gmail.com' ||
-        request.auth.token.email == 'admin@findora.com'
+        request.auth.token.email == 'findorame@gmail.com'
       );
     }
     function isBootstrappedEditor() {
       return isAuthenticated() && (
-        isBootstrappedAdmin() ||
-        request.auth.token.email == 'editor@findora.com'
+        isBootstrappedAdmin()
       );
     }
     function isAdmin() {
@@ -63,7 +62,9 @@ service cloud.firestore {
 
     // --- PRODUCTS ---
     match /products/{productId} {
-      allow read: if true;
+      // Drafts/unpublished products are not public. Public queries
+      // must filter where('published','==',true); editors read all.
+      allow read: if resource.data.published == true || isEditor();
       allow create: if isEditor();
       allow update: if isEditor();
       allow delete: if isAdmin();

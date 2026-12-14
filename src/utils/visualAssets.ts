@@ -241,8 +241,16 @@ export const HERO_VISUAL = {
 };
 
 // Default fallback image if nothing else matches
+// Neutral tile, never a stock photo of some other product: showing a
+// headphone photo on a broken-image listing misleads shoppers.
 export const DEFAULT_FALLBACK_IMAGE =
-  'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80';
+  'data:image/svg+xml;utf8,' +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800">' +
+      '<rect width="100%" height="100%" fill="#f1f5f9"/>' +
+      '<text x="50%" y="50%" font-family="sans-serif" font-size="34" fill="#64748b" text-anchor="middle">Image unavailable</text>' +
+      '</svg>',
+  );
 
 /**
  * Resolves the visual asset based on contextual priority.
@@ -306,10 +314,7 @@ export function getProductImage(
   if (product?.images && product.images.length > 0 && product.images[0].trim() !== '') {
     return product.images[0];
   }
-  const targetCategory = product?.category || fallbackCategory;
-  if (targetCategory && CATEGORY_ASSETS[targetCategory.toLowerCase()]) {
-    return CATEGORY_ASSETS[targetCategory.toLowerCase()].image;
-  }
+  void fallbackCategory;
   return DEFAULT_FALLBACK_IMAGE;
 }
 
@@ -321,9 +326,8 @@ export function handleImageFallback(
   category?: string
 ) {
   const target = event.currentTarget;
-  const fallback = category && CATEGORY_ASSETS[category.toLowerCase()]
-    ? CATEGORY_ASSETS[category.toLowerCase()].image
-    : DEFAULT_FALLBACK_IMAGE;
+  void category;
+  const fallback = DEFAULT_FALLBACK_IMAGE;
 
   // Prevent infinite error loop if fallback itself has issues
   if (target.src !== fallback) {

@@ -9,9 +9,9 @@ export const WhyFindoraSection: React.FC = () => {
   const benefits = [
     {
       icon: <Scale className="w-6 h-6 text-black" />,
-      title: 'One Verified Price Per Product',
+      title: 'One Stored Price Per Product',
       description:
-        'One checked Amazon India price per product, with the date it was last verified — no juggling 10 open tabs.',
+        'One stored Amazon India price per product — no juggling 10 open tabs. Confirm the live price on Amazon.',
       glow: 'group-hover:border-black',
     },
     {

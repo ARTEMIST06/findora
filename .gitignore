@@ -7,3 +7,7 @@ coverage/
 .env*
 !.env.example
 *.tsbuildinfo
+
+# debug artifacts
+*_logs.txt
+dump.json

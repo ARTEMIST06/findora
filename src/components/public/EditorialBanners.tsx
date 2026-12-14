@@ -20,7 +20,7 @@ export const EditorialBanners: React.FC<EditorialBannersProps> = ({ onNavigate }
             Discover What's Trending & Handpicked
           </h2>
           <p className="text-sm sm:text-base text-slate-500 mt-2 max-w-xl">
-            Handpicked collections from the live catalogue — biggest discounts vs MRP, desk setups, everyday essentials and what's most clicked right now.
+            Handpicked collections from the live catalogue — biggest discounts vs MRP, desk setups, everyday essentials and fresh additions.
           </p>
         </div>
       </div>

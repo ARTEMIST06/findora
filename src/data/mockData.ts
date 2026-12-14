@@ -85,31 +85,6 @@ export const INITIAL_PRODUCTS: Product[] = [];
 
 export const INITIAL_PRICE_OFFERS: PriceOffer[] = [];
 
-export const INITIAL_USERS: User[] = [
-  {
-    id: 'user-admin',
-    email: 'admin@findora.com',
-    name: 'Arya Singh (Admin)',
-    role: 'admin',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
-    createdAt: '2026-01-01T00:00:00Z',
-  },
-  {
-    id: 'user-editor',
-    email: 'editor@findora.com',
-    name: 'Priya Sharma (Editor)',
-    role: 'editor',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80',
-    createdAt: '2026-02-15T00:00:00Z',
-  },
-  {
-    id: 'user-shopper',
-    email: 'shopper@findora.com',
-    name: 'Rahul Mehta (Shopper)',
-    role: 'shopper',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80',
-    createdAt: '2026-05-10T00:00:00Z',
-  },
-];
+export const INITIAL_USERS: User[] = [];
 
 export const INITIAL_PRICE_HISTORY: Record<string, { date: string; price: number; storeName: string }[]> = {};

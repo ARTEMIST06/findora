@@ -124,9 +124,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onNavigate }) =>
     setFetchResult(null);
     setFetchedFields({});
     try {
+      const { auth } = await import('../../lib/firebase');
+      const idToken = auth.currentUser ? await auth.currentUser.getIdToken() : '';
       const res = await fetch('/api/fetch-product', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...(idToken ? { Authorization: `Bearer ${idToken}` } : {}) },
         body: JSON.stringify({ url: fetchUrl, merchantId: fetchMerchantId })
       });
       const data = await res.json();

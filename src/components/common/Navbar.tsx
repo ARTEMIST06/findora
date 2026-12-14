@@ -91,11 +91,11 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-white font-medium tracking-wide">
-              Verified Amazon India deals
+              Amazon India deals
             </span>
             <span className="hidden sm:inline text-white/60">•</span>
             <span className="hidden sm:inline text-white/70">
-              One verified offer per product, checked by our team
+              One Amazon India offer per product
             </span>
           </div>
 

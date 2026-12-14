@@ -57,6 +57,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
     return () => clearTimeout(t);
   }, [slug]);
 
+  // Catalogue is lite; pull this product's full copy in the background.
+  useEffect(() => {
+    store.ensureFullProduct(slug);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug]);
+
   useEffect(() => {
     if (currentUser && product) {
       store.getPriceAlerts(currentUser.id).then((alerts) => {
@@ -82,7 +88,10 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
     }
   }, [product?.id]);
 
-  if (isPageLoading) {
+  // Never flash "Product Not Found" while the catalogue is still
+  // loading — on slow connections the product may simply not have
+  // arrived yet.
+  if (isPageLoading || (!product && !store.hasLiveProducts())) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-12 animate-pulse">
         <div className="h-4 w-1/3 bg-slate-100 rounded-full"></div>
@@ -188,7 +197,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
       if (existingAlert) {
         await store.updatePriceAlert(existingAlert.id, { targetPrice: target, isActive: true });
         setExistingAlert({ ...existingAlert, targetPrice: target, isActive: true });
-        showToast(`Alert updated! We will notify you when the price drops below ₹${target}.`, 'success');
+        showToast(`Target price saved. Price-drop notifications are not live yet — check back on Findora for updates below ₹${target}.`, 'success');
       } else {
         const newAlert = await store.addPriceAlert({
           userId: currentUser.id,
@@ -200,7 +209,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
         });
         if (newAlert) {
           setExistingAlert(newAlert);
-          showToast(`Alert created! We will notify you when the price drops below ₹${target}.`, 'success');
+          showToast(`Target price saved. Price-drop notifications are not live yet — check back on Findora for updates below ₹${target}.`, 'success');
         } else {
           showToast('Failed to create price alert.', 'error');
         }
@@ -398,7 +407,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
                     <a
                       href={bestOffer.affiliateUrl.startsWith('http') ? bestOffer.affiliateUrl : `https://${bestOffer.affiliateUrl}`}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="sponsored noopener noreferrer"
                       onClick={() => {
                         try {
                           store.trackAffiliateClick(
@@ -480,19 +489,19 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
         </div>
       </div>
 
-      {/* Verified Amazon India offer — Findora lists one store only. */}
+      {/* Amazon India offer — Findora lists one store only. */}
       <section className="space-y-5 pt-8 border-t border-slate-200/80">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-              Verified Amazon India Offer
+              Amazon India Offer
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              One checked offer from Amazon India, with the price and the date it was last verified.
+              One offer from Amazon India. The price is a stored snapshot — confirm the current price on Amazon.
             </p>
           </div>
           <span className="text-xs font-semibold text-slate-700 bg-slate-100 px-4 py-1.5 rounded-full border border-slate-300 self-start sm:self-auto shadow-sm">
-            {sortedOffers.length > 0 ? `${sortedOffers.length} Verified Offer${sortedOffers.length > 1 ? 's' : ''}` : 'No Offers Available'}
+            {sortedOffers.length > 0 ? `${sortedOffers.length} Amazon Offer${sortedOffers.length > 1 ? 's' : ''}` : 'No Offers Available'}
           </span>
         </div>
 
@@ -506,7 +515,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
                     <th className="py-4 px-4 sm:px-6">Merchant</th>
                     <th className="py-4 px-4">Price</th>
                     <th className="py-4 px-4 hidden md:table-cell">Shipping</th>
-                    <th className="py-4 px-4 hidden lg:table-cell">Verified</th>
+                    <th className="py-4 px-4 hidden lg:table-cell">Price stored</th>
                     <th className="py-4 px-4 sm:px-6 text-right">Action</th>
                   </tr>
                 </thead>
@@ -575,7 +584,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
                             <a
                               href={offer.affiliateUrl.startsWith('http') ? offer.affiliateUrl : `https://${offer.affiliateUrl}`}
                               target="_blank"
-                              rel="noopener noreferrer"
+                              rel="sponsored noopener noreferrer"
                               onClick={() => {
                                 try {
                                   store.trackAffiliateClick(
@@ -908,7 +917,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({ slug, onNa
             <a
               href={bestOffer.affiliateUrl.startsWith('http') ? bestOffer.affiliateUrl : `https://${bestOffer.affiliateUrl}`}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
               onClick={() => {
                 try {
                   store.trackAffiliateClick(

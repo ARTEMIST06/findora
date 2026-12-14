@@ -41,7 +41,7 @@ export const CategoryShowcase: React.FC<CategoryShowcaseProps> = ({ onNavigate }
               Shop the big categories
             </h2>
             <p className="text-sm sm:text-base text-slate-500 mt-2">
-              The categories with the most verified Amazon India picks — real products inside every card.
+              The categories with the most Amazon India picks — real products inside every card.
             </p>
           </div>
           <button

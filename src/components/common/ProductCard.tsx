@@ -186,7 +186,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onNavigate })
               <a
                 href={product.offers[0].affiliateUrl.startsWith('http') ? product.offers[0].affiliateUrl : `https://${product.offers[0].affiliateUrl}`}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener noreferrer"
                 onClick={(e) => {
                   e.stopPropagation();
                   try {

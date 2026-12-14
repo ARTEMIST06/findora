@@ -27,7 +27,7 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ onNavigate }) =>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
       <SEOHead
         title="Product Categories | Findora"
-        description="Browse every category on Findora — earbuds, power banks, fashion, home & kitchen, appliances, watches and more — with verified Amazon India prices."
+        description="Browse every category on Findora — earbuds, power banks, fashion, home & kitchen, appliances, watches and more — with stored Amazon India prices."
         canonicalPath="/categories"
         breadcrumbs={[
           { name: 'Home', url: '/' },
@@ -45,7 +45,7 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ onNavigate }) =>
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1">
             {liveSynced
-              ? `${categories.length} categories · ${products.length} verified products on Amazon India. Every count below is live.`
+              ? `${categories.length} categories · ${products.length} products on Amazon India. Every count below is live.`
               : 'Loading the live catalogue…'}
           </p>
         </div>
@@ -91,7 +91,7 @@ export const CategoriesPage: React.FC<CategoriesPageProps> = ({ onNavigate }) =>
                     {cat.name}
                   </h3>
                   <p className={`text-xs text-slate-600 mt-2 leading-relaxed font-normal ${asset?.image ? 'max-w-[58%]' : ''}`}>
-                    Verified Amazon India prices, checked by the Findora team.
+                    Stored Amazon India prices — confirm the current price on Amazon.
                   </p>
 
                   {cat.brands.length > 0 && (
