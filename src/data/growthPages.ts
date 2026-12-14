@@ -1000,7 +1000,7 @@ export const collectionPages: CollectionPage[] = [
       'pendant',
       'mangalsutra',
     ],
-    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'men ', 'wallet', 'watch'],
+    excludeKeywords: ['pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'men ', 'wallet', 'watch', 'christmas', 'xmas', 'wreath', 'santa', 'ornament'],
     buyingTips: [
       'Check how many pieces the set actually includes before comparing prices.',
       'Heavy jhumkas need push-back or screw-back closures for long functions.',
