@@ -310,7 +310,14 @@ async function loadCollectionProducts(
     const categoryText = String(product.category || '').toLowerCase();
     const descriptionText = `${product.shortDescription || ''} ${product.description || ''}`.toLowerCase();
     const allText = `${titleText} ${categoryText} ${descriptionText}`;
-    if (collection.excludeKeywords.some((keyword) => allText.includes(keyword.toLowerCase()))) {
+    // Word-boundary matching: plain substring excludes misfired
+    // ('men ' matched 'Women ', 'pet' matched 'carpet'/'snippet'),
+    // silently dropping valid products from collections.
+    const excluded = collection.excludeKeywords.some((keyword) => {
+      const kw = keyword.toLowerCase().trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`\\b${kw}`).test(allText);
+    });
+    if (excluded) {
       return;
     }
 
