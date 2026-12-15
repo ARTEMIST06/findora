@@ -337,6 +337,24 @@ export function buildAdminCategoryOptions<T extends { category: string }>(
     options.push({ value: raw, label: `${raw} (${count})` });
   }
 
+  // Whitespace-cleanup options (2026-12-01): a stored string with odd
+  // whitespace (e.g. "Sleep &  Relaxation", double space) can never be
+  // fixed from this dropdown, because every option above carries the
+  // exact stored string as its value — picking the "single-space"
+  // option yesterday stored the same double-spaced string (the option
+  // values are full labels, so the two spellings were indistinguishable
+  // in the dialog). Offer the cleaned spelling as an EXTRA, explicitly
+  // labelled option: nothing is rewritten unless the admin deliberately
+  // picks it, so the no-silent-rewrite guarantee above still holds.
+  // The cleaned value is a real stored string once saved, so later
+  // runs fold it into the canonical group automatically.
+  for (const raw of rawCounts.keys()) {
+    const cleaned = cleanCategoryLabel(raw);
+    if (cleaned === raw || !cleaned || seen.has(cleaned)) continue;
+    seen.add(cleaned);
+    options.push({ value: cleaned, label: `${cleaned} (fix spacing)` });
+  }
+
   // The product being edited: never lose its value, even if it came from
   // outside the catalogue (e.g. a fresh Amazon fetch). Used exactly as
   // stored — not trimmed or cleaned — so a save writes it back unchanged.
