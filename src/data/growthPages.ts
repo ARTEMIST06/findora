@@ -660,6 +660,69 @@ export const guidePages: GuidePage[] = [
       { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
     ],
   },
+  {
+    slug: 'new-year-room-and-desk-reset-under-499',
+    title: 'New Year Room & Desk Reset Under ₹499: Small Changes That Stick',
+    description:
+      'A January room and desk reset under ₹499 for Indian students and first-job budgets: a planner you will actually open, desk storage, warm light and one decor change per corner.',
+    eyebrow: 'New Year reset',
+    intro:
+      'Most January resets fail because they try to redo everything at once. A reset that sticks is smaller: one place to plan the day, a desk surface you can see, light that makes the room feel calm, and a single decor change where your eyes land first. Each piece below stays under ₹499, so you can start with one corner instead of a full makeover.',
+    sections: [
+      {
+        heading: '1. Start with the planner, not the decor',
+        body:
+          'A dated planner, desk calendar or plain journal only works if it lives where you sit every morning. Choose the format you already open: a desk calendar if you glance at dates, a planner if you write task lists, a journal if you think on paper. Check the page count, whether pages are dated or undated, and the paper thickness if you use gel or fountain pens.',
+        bullets: [
+          'Undated planners survive a skipped week; dated ones suit fixed routines.',
+          'A5 is the hostel-desk sweet spot; A4 needs real desk depth.',
+          'Buy one pen you like holding — it decides whether the planner gets used.',
+        ],
+      },
+      {
+        heading: '2. Clear the desk surface before organising it',
+        body:
+          'Storage only helps after the surface is visible. One pen stand, one cable organiser and one small tray or storage box cover most student desks. Measure the desk depth before ordering, and prefer organisers with a flat back that sit against the wall instead of eating the middle of the desk.',
+      },
+      {
+        heading: '3. Warm light changes the room more than new furniture',
+        body:
+          'A warm desk lamp, fairy lights or a scented candle shifts how a small room feels in the evening, which is when most students and working professionals actually see it. In hostels, check the rules on candles and plug-in lights first; battery fairy lights are usually the safe option. For candles, look for burn-time in hours, not just jar size.',
+      },
+      {
+        heading: '4. One decor change per corner, not five',
+        body:
+          'A photo frame, wall hanging, small plant or fresh bedsheet in one corner reads as a reset; five new objects read as clutter. Pick the corner you face from your bed or desk chair. If you rent or live in a hostel, choose decor that needs no drilling — adhesive hooks, leaning frames and tabletop pieces move with you.',
+      },
+      {
+        heading: 'A sensible buying order',
+        body:
+          'Planner first, then desk storage, then light, then one decor piece. Spread it across January instead of buying everything in the first week — you will know by week two what the room actually needs. Prices on Findora are stored snapshots and can change, so use the New Year reset collection below as a shortlist and confirm the current price and variant on Amazon before ordering.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the cheapest way to reset a room for the New Year?',
+        answer:
+          'Start with a planner or desk calendar and one storage piece that clears your desk surface. Both together usually stay under ₹499 and change how the room works every day, which decor alone does not.',
+      },
+      {
+        question: 'What can I change in a hostel room without breaking rules?',
+        answer:
+          'Battery fairy lights, a desk lamp, adhesive-hook decor, photo frames and storage boxes are usually allowed. Check your hostel rules on candles, plug-in lights and wall stickers before ordering.',
+      },
+      {
+        question: 'Dated or undated planner for a January start?',
+        answer:
+          'Dated if you plan every day and want calendar structure; undated if your schedule is irregular or you often skip days, since no pages go to waste.',
+      },
+    ],
+    relatedCollections: ['new-year-reset-under-499', 'college-desk-setup-under-1000', 'home-decor-under-499'],
+    relatedLinks: [
+      { label: 'Browse study & stationery', path: '/category/study-stationery' },
+      { label: 'How to spot a fake Amazon discount', path: '/guides/how-to-spot-fake-amazon-discounts' },
+    ],
+  },
 ];
 
 export const collectionPages: CollectionPage[] = [
@@ -1078,6 +1141,52 @@ export const collectionPages: CollectionPage[] = [
       'For sarees, confirm whether the blouse piece is included or sold separately.',
     ],
     relatedGuides: ['wedding-jewellery-under-499-india', 'how-to-spot-fake-amazon-discounts'],
+  },
+  {
+    slug: 'new-year-reset-under-499',
+    title: 'New Year Reset Under ₹499: Planners, Desk Storage & Cosy Corners',
+    description:
+      'New Year room and desk reset picks under ₹499 in India: 2027 planners and desk calendars, desk organisers, scented candles, fairy lights, photo frames and small storage. Prices can change on Amazon.',
+    eyebrow: 'New Year reset',
+    intro:
+      'A January reset that fits a student or first-job budget: a planner or desk calendar you will actually open, storage that clears the desk surface, warm light for evenings, and one decor change per corner. Check planner size and page count, organiser dimensions against your desk, and hostel rules on candles before ordering.',
+    maxPrice: 499,
+    categories: [
+      'Study & Stationery',
+      'Office Products',
+      'Home Decor',
+      'Bedding & Storage',
+      'Home & Kitchen',
+    ],
+    keywords: [
+      'planner',
+      'desk calendar',
+      'calendar 2027',
+      'journal',
+      'diary',
+      'desk organizer',
+      'desk organiser',
+      'pen stand',
+      'storage box',
+      'scented candle',
+      'fairy lights',
+      'photo frame',
+      'wall hanging',
+      'cable organizer',
+      'cable organiser',
+      'desk mat',
+      'notebook',
+      'artificial plant',
+      'table lamp',
+      'desk lamp',
+    ],
+    excludeKeywords: ['christmas', 'xmas', 'santa', 'pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'makeup', 'lipstick', 'kitchen'],
+    buyingTips: [
+      'Undated planners survive skipped weeks; check page count and paper thickness.',
+      'Measure desk depth before buying organisers — flat-back designs save space.',
+      'In hostels, prefer battery fairy lights and check candle rules first.',
+    ],
+    relatedGuides: ['new-year-room-and-desk-reset-under-499', 'college-desk-setup-under-1000', 'small-room-decor-under-499-india'],
   },
 ];
 
