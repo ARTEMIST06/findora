@@ -61,7 +61,7 @@ function pageShell(options: {
   noIndex?: boolean;
 }): string {
   const canonical = `${options.base}${options.path}`;
-  const image = options.image || `${options.base}/favicon.svg`;
+  const image = options.image || `${options.base}/og-image.png`;
   const jsonLd = (options.jsonLd || [])
     .map((item) => `<script type="application/ld+json">${JSON.stringify(item).replace(/</g, '\\u003c')}</script>`)
     .join('\n');
@@ -98,7 +98,7 @@ function pageShell(options: {
     h1{font-size:clamp(34px,6vw,62px);line-height:1.02;letter-spacing:-.04em;margin:12px 0 18px;max-width:900px}
     h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:38px 0 12px}h3{font-size:19px;line-height:1.3;margin:0 0 8px}
     .intro{font-size:19px;color:#374151;max-width:820px}.notice{background:var(--soft);border:1px solid var(--line);padding:16px 18px;margin:28px 0;color:#374151}
-    .share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0}.share a,.share button{border:1px solid #111827;background:#fff;color:#111827;padding:8px 13px;text-decoration:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+    .crumbs{font-size:13px;color:var(--muted);margin-bottom:18px}.crumbs a{text-decoration:none}.share{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:26px 0}.share a,.share button{border:1px solid #111827;background:#fff;color:#111827;padding:8px 13px;text-decoration:none;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
     .share a:hover,.share button:hover{background:#111827;color:#fff}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
     .card{border:1px solid var(--line);background:#fff;text-decoration:none;display:flex;flex-direction:column;overflow:hidden}.card:hover{border-color:#111827}
     .card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#fafafa;padding:18px}.card-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -157,6 +157,12 @@ function pageShell(options: {
 </html>`;
 }
 
+function crumbsHtml(items: Array<{ name: string; path: string }>): string {
+  return `<nav class="crumbs" aria-label="Breadcrumb">${items
+    .map((item, i) => (i === items.length - 1 ? `<span aria-current="page">${escapeHtml(item.name)}</span>` : `<a href="${item.path}">${escapeHtml(item.name)}</a>`))
+    .join(' / ')}</nav>`;
+}
+
 function breadcrumbJsonLd(base: string, items: Array<{ name: string; path: string }>) {
   return {
     '@context': 'https://schema.org',
@@ -176,6 +182,7 @@ function renderGuide(base: string, guide: GuidePage, products: CollectionProduct
     .map((slug) => collectionBySlug.get(slug))
     .filter(Boolean) as CollectionPage[];
   const body = `
+    ${crumbsHtml([{ name: 'Home', path: '/' }, { name: 'Buying guides', path: '/guides' }, { name: guide.title, path }])}
     <p class="eyebrow">${escapeHtml(guide.eyebrow)}</p>
     <h1>${escapeHtml(guide.title)}</h1>
     <p class="intro">${escapeHtml(guide.intro)}</p>
@@ -209,6 +216,12 @@ function renderGuide(base: string, guide: GuidePage, products: CollectionProduct
     <div class="links">${guide.relatedLinks
       .map((link) => `<a class="link-card" href="${escapeHtml(link.path)}"><h3>${escapeHtml(link.label)}</h3></a>`)
       .join('')}</div>
+    <h2>More buying guides</h2>
+    <div class="links">${guidePages
+      .filter((item) => item.slug !== guide.slug)
+      .slice(0, 6)
+      .map((item) => `<a class="link-card" href="/guides/${item.slug}"><span class="meta">${escapeHtml(item.eyebrow)}</span><h3>${escapeHtml(item.title)}</h3></a>`)
+      .join('')}</div>
     <h2>Questions</h2>
     ${guide.faqs
       .map(
@@ -231,8 +244,11 @@ function renderGuide(base: string, guide: GuidePage, products: CollectionProduct
         headline: guide.title,
         description: guide.description,
         mainEntityOfPage: `${base}${path}`,
-        author: { '@type': 'Organization', name: 'Findora' },
-        publisher: { '@type': 'Organization', name: 'Findora', url: base },
+        inLanguage: 'en-IN',
+        dateModified: '2026-12-17',
+        ...(products[0]?.image ? { image: products[0].image } : {}),
+        author: { '@type': 'Organization', name: 'Findora', url: base },
+        publisher: { '@type': 'Organization', name: 'Findora', url: base, logo: { '@type': 'ImageObject', url: `${base}/og-image.png` } },
       },
       {
         '@context': 'https://schema.org',
@@ -422,7 +438,18 @@ function renderCollection(
     ? productCardsHtml(products)
     : `<div class="notice">This shortlist is being refreshed. Browse <a href="/deals">current deals</a> or <a href="/categories">all categories</a> meanwhile.</div>`;
 
+  const collectionFaqs = [
+    {
+      question: `Are these products really under ${formatPrice(collection.maxPrice)}?`,
+      answer: `Every product on this list was stored on Findora at or under ${formatPrice(collection.maxPrice)}. Amazon prices, coupons and variants change often, so confirm the current payable price on Amazon before ordering.`,
+    },
+    ...collection.buyingTips.map((tip, i) => ({
+      question: ['What should I check before ordering?', 'Any sizing or compatibility checks?', 'How do I avoid a wrong purchase?'][i] || 'What else should I check?',
+      answer: tip,
+    })),
+  ];
   const body = `
+    ${crumbsHtml([{ name: 'Home', path: '/' }, { name: 'Collections', path: '/collections' }, { name: collection.title, path }])}
     <p class="eyebrow">${escapeHtml(collection.eyebrow)}</p>
     <h1>${escapeHtml(collection.title)}</h1>
     <p class="intro">${escapeHtml(collection.intro)}</p>
@@ -441,6 +468,8 @@ function renderCollection(
             .join('')}</div>`
         : ''
     }
+    <h2>Questions</h2>
+    ${collectionFaqs.map((faq) => `<div class="faq"><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></div>`).join('')}
     <h2>More Findora lists</h2>
     <div class="links">${collectionPages
       .filter((item) => item.slug !== collection.slug)
@@ -475,6 +504,15 @@ function renderCollection(
           })),
         },
       },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: collectionFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      },
       breadcrumbJsonLd(base, [
         { name: 'Home', path: '/' },
         { name: 'Collections', path: '/collections' },
@@ -489,10 +527,10 @@ function renderIndex(
   kind: 'guides' | 'collections'
 ): string {
   const isGuides = kind === 'guides';
-  const title = isGuides ? 'Findora Buying Guides' : 'Findora Collections';
+  const title = isGuides ? 'Buying Guides: Budget Shopping in India' : 'Budget Collections Under ₹499 & ₹999 in India';
   const description = isGuides
-    ? 'Practical buying guides for budget tech, hostel essentials, desk setups and smarter Amazon India shopping.'
-    : 'Useful Findora collections for hostel essentials, desk setups, kitchen organisation, gifts and seasonal picks under budget.';
+    ? 'Buying guides for Indian students and budget shoppers: hostel essentials, desk setup under ₹1,000, earbuds under ₹1,000, power banks and fake Amazon discounts.'
+    : 'Budget collections under ₹499 and ₹999 in India: hostel essentials, desk setup, kitchen organiser, gifts, home decor, wedding jewellery and ethnic fashion.';
   const cards = isGuides
     ? guidePages.map(
         (guide) => `<a class="link-card" href="/guides/${guide.slug}"><span class="meta">${escapeHtml(guide.eyebrow)}</span><h3>${escapeHtml(guide.title)}</h3><span class="small">${escapeHtml(guide.description)}</span></a>`

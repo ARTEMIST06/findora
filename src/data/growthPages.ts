@@ -27,13 +27,14 @@ export interface CollectionPage {
   keywords: string[];
   excludeKeywords: string[];
   buyingTips: string[];
+  faqs?: Array<{ question: string; answer: string }>;
   relatedGuides: string[];
 }
 
 export const guidePages: GuidePage[] = [
   {
     slug: 'college-desk-setup-under-1000',
-    title: 'College Desk Setup Under ₹1,000: What to Buy First',
+    title: 'College Desk Setup Under ₹1,000 in India: What to Buy First',
     description:
       'A practical college desk setup checklist under ₹1,000, covering laptop height, mouse comfort, lighting, cables and storage without wasting money on decoration first.',
     eyebrow: 'College desk setup',
@@ -91,7 +92,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'hostel-essentials-checklist-under-499',
-    title: 'Hostel Essentials Checklist: Useful Picks Under ₹499',
+    title: 'Hostel Essentials Checklist Under ₹499 for Indian Students',
     description:
       'A hostel essentials checklist for Indian students, focused on storage, charging, lighting, laundry and everyday room problems, with budget picks under ₹499.',
     eyebrow: 'Hostel essentials',
@@ -144,9 +145,9 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'budget-earbuds-buying-guide-india',
-    title: 'Budget Earbuds Buying Guide: Calls, Battery and Fit',
+    title: 'Best Budget Earbuds Under ₹1,000 in India: Buying Guide',
     description:
-      'How to choose budget earbuds in India without being misled by discount percentages, focusing on call quality, fit, battery, controls and warranty.',
+      'How to choose the best earbuds under ₹1,000 in India: call quality, ENC vs ANC, fit, battery with case, controls and warranty — without discount-percentage traps.',
     eyebrow: 'Earbuds guide',
     intro:
       'Budget earbuds are easy to compare badly. A huge MRP discount does not tell you whether the microphone is clear, the buds stay in your ears, or the case battery lasts through a college day. Start with how you will use them.',
@@ -197,7 +198,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'power-bank-buying-guide-india',
-    title: 'Power Bank Buying Guide: Capacity, Watts and Safety',
+    title: 'Power Bank Buying Guide India: 10000mAh, Watts & Safety',
     description:
       'Choose a power bank by usable capacity, charging watts, cable needs, safety certification and travel use, not by the biggest number on the box.',
     eyebrow: 'Power bank guide',
@@ -357,7 +358,7 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'usb-c-cable-buying-guide',
-    title: 'USB-C Cable Buying Guide: Watts, Length and Braiding',
+    title: 'USB-C Cable Buying Guide: Fast Charging Watts & Length',
     description:
       'Choose a USB-C cable by wattage, data needs, length and durability, and avoid cheap cables that charge slowly or fail in a college bag.',
     eyebrow: 'Charging guide',
@@ -410,9 +411,9 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'christmas-secret-santa-gifts-under-499',
-    title: 'Christmas & Secret Santa Gifts Under ₹499 That People Actually Use',
+    title: 'Secret Santa Gifts Under ₹499: Christmas Gift Ideas India',
     description:
-      'Christmas and Secret Santa gift ideas under ₹499 for college, hostel and office exchanges in India: useful desk, room and self-care picks, plus delivery-date checks before you order.',
+      'Secret Santa and Christmas gift ideas under ₹499 for college, hostel and office in India: useful desk, room and self-care picks people actually use.',
     eyebrow: 'Christmas gifts',
     intro:
       'Secret Santa budgets are usually fixed, and the exchange date is not flexible. The safest gift under ₹499 is something the person will use weekly — a desk or room upgrade, a mug they will actually drink from, or a small self-care item — rather than a novelty that gets regifted by January. Order early enough that delivery, not the discount, decides whether the gift arrives.',
@@ -473,9 +474,9 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'winter-essentials-under-499-india',
-    title: 'Winter Essentials Under ₹499: Stay Warm Without Overspending',
+    title: 'Winter Essentials Under ₹499 in India: Hostel & Home List',
     description:
-      'A practical winter essentials checklist under ₹499 for Indian homes and hostels: lip care, moisturiser, hot water bags, socks, blankets and room comfort, in the order worth buying.',
+      'Winter essentials checklist under ₹499 for Indian homes and hostels: lip balm, moisturiser, hot water bag, woollen socks, gloves and blankets — in buying order.',
     eyebrow: 'Winter essentials',
     intro:
       'Winter discomfort is mostly small and fixable: cracked lips, dry skin, cold feet and a bed that never quite warms up. None of that needs a big spend. This checklist orders the under-₹499 basics by how much daily comfort each one actually buys, so a hostel room or a first flat feels warmer without a pile of impulse purchases.',
@@ -536,9 +537,9 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'small-room-decor-under-499-india',
-    title: 'Small Room Decor Under ₹499: Photo Frames, Lights and Wall Picks',
+    title: 'Small Room Decor Under ₹499: Hostel & Rented Room Ideas',
     description:
-      'Budget home decor ideas under ₹499 for small Indian rooms, hostels and rented flats: photo frame sets, fairy lights, wall hangings and cushion covers, with size and hanging checks before you order.',
+      'Home decor ideas under ₹499 for small rooms, hostels and rented flats in India: photo frames, fairy lights, wall hangings and cushion covers that need no drilling.',
     eyebrow: 'Home decor',
     intro:
       'A small room does not need a makeover; it needs two or three pieces that change how the wall and the light feel. Photo frames, warm fairy lights and one textile — a cushion cover or curtain — do most of the work for under ₹499 each, and all of them move with you when the room changes. The mistakes to avoid are sizing mistakes: frames too small for the wall, lights too short for the span, and hangings that need drilling in a rented room.',
@@ -599,9 +600,9 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'wedding-jewellery-under-499-india',
-    title: 'Wedding Jewellery Under ₹499: Kundan, Jhumkas and Sets That Photograph Well',
+    title: 'Wedding Jewellery Sets Under ₹499: Kundan & Jhumkas',
     description:
-      'Budget wedding-guest jewellery under ₹499 for Indian outfits: kundan and pearl necklace sets, jhumkas, chokers and bangles, with finish, weight and skin-sensitivity checks before you order.',
+      'Imitation wedding jewellery under ₹499 for Indian outfits: kundan and pearl necklace sets, jhumkas, chokers and bangles — finish, weight and delivery checks.',
     eyebrow: 'Wedding jewellery',
     intro:
       'Wedding season does not need real gold to look finished. A kundan or pearl set, one pair of statement jhumkas, or a choker matched to your neckline does most of the work in photos — and imitation sets under ₹499 let you match a different outfit at every function. The catches are finish and comfort: plating that looks yellow in daylight, earrings too heavy for a four-hour function, and clasps that give up during the baraat.',
@@ -662,9 +663,9 @@ export const guidePages: GuidePage[] = [
   },
   {
     slug: 'new-year-room-and-desk-reset-under-499',
-    title: 'New Year Room & Desk Reset Under ₹499: Small Changes That Stick',
+    title: 'New Year Desk & Room Reset Under ₹499: Planner to Decor',
     description:
-      'A January room and desk reset under ₹499 for Indian students and first-job budgets: a planner you will actually open, desk storage, warm light and one decor change per corner.',
+      'January room and desk reset under ₹499 for students in India: 2027 planner, desk storage, warm light and one decor change per corner — small changes that stick.',
     eyebrow: 'New Year reset',
     intro:
       'Most January resets fail because they try to redo everything at once. A reset that sticks is smaller: one place to plan the day, a desk surface you can see, light that makes the room feel calm, and a single decor change where your eyes land first. Each piece below stays under ₹499, so you can start with one corner instead of a full makeover.',
@@ -728,7 +729,7 @@ export const guidePages: GuidePage[] = [
 export const collectionPages: CollectionPage[] = [
   {
     slug: 'hostel-essentials-under-499',
-    title: 'Hostel Essentials Under ₹499',
+    title: 'Hostel Essentials Under ₹499: PG & Hostel Room Finds',
     description:
       'Useful hostel essentials under ₹499 for Indian students: storage, charging, lighting, laundry, bottles and small room upgrades. Prices can change on Amazon.',
     eyebrow: 'Student living',
@@ -776,7 +777,7 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'college-desk-setup-under-1000',
-    title: 'College Desk Setup Picks Under ₹1,000',
+    title: 'Desk Setup Accessories Under ₹1,000 for Students',
     description:
       'College desk setup products under ₹1,000: laptop stands, mice, keyboards, lamps, organisers, notebooks and cables for hostel and study desks.',
     eyebrow: 'Desk setup',
@@ -821,7 +822,7 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'kitchen-organisation-under-499',
-    title: 'Kitchen Organisation Picks Under ₹499',
+    title: 'Kitchen Organiser & Storage Under ₹499 for Small Kitchens',
     description:
       'Kitchen organisation products under ₹499: storage jars, containers, racks, baskets and pantry helpers for small Indian kitchens and hostel cooking corners.',
     eyebrow: 'Kitchen organisation',
@@ -856,7 +857,7 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'christmas-decor-under-499',
-    title: 'Christmas Decor Under ₹499',
+    title: 'Christmas Decoration Items Under ₹499: Lights & Ornaments',
     description:
       'Christmas decor under ₹499 for homes, hostels and small rooms: ornaments, fairy lights, wreaths, torans and festive accents. Check current Amazon prices.',
     eyebrow: 'Festive decor',
@@ -898,7 +899,7 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'winter-self-care-under-499',
-    title: 'Winter Self-Care Picks Under ₹499',
+    title: 'Winter Skin Care & Self-Care Under ₹499: Lip Balm to Blankets',
     description:
       'Winter self-care products under ₹499: lip care, moisturisers, lotions, hot water bags, blankets and everyday cold-weather comfort picks.',
     eyebrow: 'Winter self-care',
@@ -941,7 +942,7 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'gifts-under-499',
-    title: 'Gifts Under ₹499 That Feel Useful',
+    title: 'Gifts Under ₹499 in India: Useful Gift Ideas for Everyone',
     description:
       'Gift ideas under ₹499: mugs, lamps, jewellery, puzzles, photo frames, wallets and small useful products for students, friends and family.',
     eyebrow: 'Budget gifts',
@@ -995,7 +996,7 @@ export const collectionPages: CollectionPage[] = [
     slug: 'home-decor-under-499',
     title: 'Home Decor Under ₹499: Photo Frames, Lights & Wall Decor',
     description:
-      'Home decor picks under ₹499 for small rooms, hostels and rented flats in India: photo frame sets, fairy lights, wall hangings, cushion covers and candles. Prices can change on Amazon.',
+      'Home decor items under ₹499 for small rooms, hostels and rented flats in India: photo frame sets, fairy lights, wall hangings, cushion covers and planters.',
     eyebrow: 'Home decor',
     intro:
       'Small-room decor that earns its wall space: photo frame sets, warm fairy lights, wall hangings and cushion covers under ₹499. Check sizes, pack quantity and how each piece hangs — especially in rented rooms where drilling is not an option — and confirm the current price and variant on Amazon.',
@@ -1073,9 +1074,9 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'budget-earbuds-under-999',
-    title: 'Budget Earbuds Under ₹999: TWS & Neckbands for Calls and Music',
+    title: 'Earbuds Under ₹1,000 in India: TWS & Neckband Shortlist',
     description:
-      'Budget true-wireless earbuds and neckbands under ₹999 in India for calls, classes and daily music. Compare battery claims, fit and charging before you buy. Prices can change on Amazon.',
+      'True wireless earbuds and neckbands under ₹1,000 in India for calls, online classes and music. Compare battery with case, fit, mics and fast charging first.',
     eyebrow: 'Budget earbuds',
     intro:
       'Under ₹999, earbuds live or die on three things: call clarity, fit that stays put, and honest battery life. This shortlist keeps to true-wireless buds and neckbands in that budget — check total playtime with the case (not just the buds), the Bluetooth version, and whether fast charging is included before ordering.',
@@ -1105,7 +1106,7 @@ export const collectionPages: CollectionPage[] = [
     slug: 'ethnic-fashion-under-499',
     title: 'Ethnic Fashion Under ₹499: Kurtis, Sarees & Temple Jewellery',
     description:
-      'Everyday ethnic fashion under ₹499 for Indian wardrobes: cotton kurtis, sarees, dupattas and temple jewellery sets for college, office and small functions. Prices can change on Amazon.',
+      'Ethnic wear under ₹499 in India: cotton kurtis, sarees, dupattas and temple jewellery for college, office and small functions. Check fabric and size chart first.',
     eyebrow: 'Ethnic fashion',
     intro:
       'Ethnic staples that work on a student or first-job budget: breathable cotton kurtis, easy-drape sarees, dupattas and temple jewellery under ₹499. Check fabric composition (cotton vs rayon changes comfort a lot in Indian summers), the size chart in inches, and whether a blouse piece is included before ordering.',
@@ -1144,9 +1145,9 @@ export const collectionPages: CollectionPage[] = [
   },
   {
     slug: 'new-year-reset-under-499',
-    title: 'New Year Reset Under ₹499: Planners, Desk Storage & Cosy Corners',
+    title: '2027 Planner & Desk Reset Under ₹499: New Year Picks',
     description:
-      'New Year room and desk reset picks under ₹499 in India: 2027 planners and desk calendars, desk organisers, scented candles, fairy lights, photo frames and small storage. Prices can change on Amazon.',
+      'New Year reset picks under ₹499 in India: 2027 planners, desk calendars, desk organisers, scented candles, fairy lights, photo frames and small storage.',
     eyebrow: 'New Year reset',
     intro:
       'A January reset that fits a student or first-job budget: a planner or desk calendar you will actually open, storage that clears the desk surface, warm light for evenings, and one decor change per corner. Check planner size and page count, organiser dimensions against your desk, and hostel rules on candles before ordering.',
