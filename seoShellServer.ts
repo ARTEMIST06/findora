@@ -229,7 +229,18 @@ export function registerSeoShellRoutes(app: any) {
   app.get('/product/:slug', async (req: any, res: any) => {
     const slug = String(req.params.slug);
     const catalog = await getCatalog();
-    const product = catalog?.products?.find((p: any) => p.slug === slug || p.id === slug);
+    if (!catalog?.products?.length) {
+      // Catalogue backend down (e.g. Firestore daily quota): 503 tells
+      // crawlers to retry later instead of deindexing a live product.
+      res.setHeader('Retry-After', '3600');
+      return send(res, {
+        title: 'Findora: Budget Finds Under ₹499 & ₹999 in India',
+        description: 'Budget finds under ₹499 and ₹999 in India: hostel essentials, desk setup, earbuds, gifts and home decor shortlists.',
+        path: `/product/${slug}`,
+        bodyHtml: `<main><h1>Findora</h1><p>We search. You shop.</p>${growthLinksHtml}</main>`,
+      }, 503);
+    }
+    const product = catalog.products.find((p: any) => p.slug === slug || p.id === slug);
     if (!product) {
       return send(res, {
         title: 'Product Not Found | Findora',
@@ -298,7 +309,16 @@ export function registerSeoShellRoutes(app: any) {
   app.get('/category/:slug', async (req: any, res: any) => {
     const slug = String(req.params.slug);
     const catalog = await getCatalog();
-    const products = (catalog?.products || []).filter(
+    if (!catalog?.products?.length) {
+      res.setHeader('Retry-After', '3600');
+      return send(res, {
+        title: 'Findora: Budget Finds Under ₹499 & ₹999 in India',
+        description: 'Budget finds under ₹499 and ₹999 in India: hostel essentials, desk setup, earbuds, gifts and home decor shortlists.',
+        path: `/category/${slug}`,
+        bodyHtml: `<main><h1>Findora</h1><p>We search. You shop.</p>${growthLinksHtml}</main>`,
+      }, 503);
+    }
+    const products = catalog.products.filter(
       (p: any) => p.category && slugifyCategory(String(p.category)) === slug
     );
     if (!products.length) {
