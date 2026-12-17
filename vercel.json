@@ -38,27 +38,27 @@
     },
     {
       "source": "/products",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/product/(.*)",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/category/(.*)",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/search",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/categories",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/deals",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/compare",
@@ -90,35 +90,35 @@
     },
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/faq",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/privacy",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/terms",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/affiliate-disclosure",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/cookie-disclosure",
-      "destination": "/index.html"
+      "destination": "/api/index"
     },
     {
       "source": "/blog",
-      "destination": "/index.html"
+      "destination": "/api/index"
     }
   ],
   "headers": [

@@ -13,6 +13,7 @@ import fs from 'fs';
 // when a request actually arrives.
 import firebaseConfigJson from './firebase-applet-config.json';
 import { registerGrowthPageRoutes } from './growthPagesServer';
+import { registerSeoShellRoutes } from './seoShellServer';
 import { collectionPages, guidePages } from './src/data/growthPages';
 
 let firebaseConfig: any = null;
@@ -643,6 +644,8 @@ Return ONLY valid JSON. Do not include extra conversational text.`;
   // pages remain the catalogue experience. Registered before robots/sitemap
   // so the routes are explicit and cannot fall through to the SPA shell.
   registerGrowthPageRoutes(app, getFeedDb);
+  // Per-page SEO shell for product/category/static SPA routes.
+  registerSeoShellRoutes(app);
 
   // Production Robots.txt endpoint
   app.get('/robots.txt', (req, res) => {
@@ -680,6 +683,7 @@ Disallow: /wishlist
 Disallow: /compare
 Disallow: /profile
 Disallow: /api/
+Disallow: /search
 
 Sitemap: ${sitemapUrl}
 `
@@ -723,7 +727,7 @@ Sitemap: ${sitemapUrl}
 
       const staticUrls = [
         { loc: `${baseUrl}/`, priority: '1.0', changefreq: 'daily', lastmod: now },
-        { loc: `${baseUrl}/products`, priority: '0.9', changefreq: 'daily', lastmod: now },
+        { loc: `${baseUrl}/products`, priority: '0.8', changefreq: 'daily', lastmod: now },
         { loc: `${baseUrl}/deals`, priority: '0.9', changefreq: 'daily', lastmod: now },
         { loc: `${baseUrl}/categories`, priority: '0.8', changefreq: 'weekly', lastmod: now },
         { loc: `${baseUrl}/blog`, priority: '0.8', changefreq: 'weekly', lastmod: now },
@@ -743,7 +747,7 @@ Sitemap: ${sitemapUrl}
       const categorySlugs = [...new Set(products.map((p: any) => slugify(p.category || 'General')).filter(Boolean))].sort();
       const categoryUrls = categorySlugs.map((slug) => ({
         loc: `${baseUrl}/category/${slug}`,
-        priority: '0.8',
+        priority: '0.7',
         changefreq: 'weekly',
         lastmod: now,
       }));
@@ -751,7 +755,7 @@ Sitemap: ${sitemapUrl}
       const productUrls = products.map((p: any) => ({
         loc: `${baseUrl}/product/${p.slug || p.id}`,
         lastmod: datePart(p.updatedAt || p.createdAt),
-        priority: '0.8',
+        priority: '0.6',
         changefreq: 'weekly',
       }));
 
