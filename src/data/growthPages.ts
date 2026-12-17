@@ -1180,7 +1180,7 @@ export const collectionPages: CollectionPage[] = [
       'table lamp',
       'desk lamp',
     ],
-    excludeKeywords: ['christmas', 'xmas', 'santa', 'pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'makeup', 'lipstick', 'kitchen'],
+    excludeKeywords: ['christmas', 'xmas', 'santa', 'pet', 'dog', 'cat ', 'baby', 'toy', 'car ', 'makeup', 'lipstick', 'kitchen', 'unicorn', 'toran', 'innerwear', 'kids'],
     buyingTips: [
       'Undated planners survive skipped weeks; check page count and paper thickness.',
       'Measure desk depth before buying organisers — flat-back designs save space.',
