@@ -6,6 +6,7 @@ import {
   type CollectionPage,
   type GuidePage,
 } from './src/data/growthPages';
+import { loadRawCatalog } from './catalogCache';
 
 const GA_MEASUREMENT_ID = 'G-Z5NJ9TQMC6';
 
@@ -284,17 +285,14 @@ async function loadCollectionProducts(
   getFeedDb: () => Promise<any>,
   collection: CollectionPage
 ): Promise<CollectionProduct[]> {
-  const db = await getFeedDb();
-  if (!db) return [];
-  const { collection: firestoreCollection, getDocs, query, where } = await import('firebase/firestore');
-  const [productSnap, offerSnap] = await Promise.all([
-    getDocs(query(firestoreCollection(db, 'products'), where('published', '==', true))),
-    getDocs(firestoreCollection(db, 'offers')),
-  ]);
+  // Shared cached catalogue (catalogCache.ts): a direct full read here
+  // cost ~4,800 Firestore reads per edge-cache miss per page and
+  // exhausted the 50k/day free quota within hours on 2026-12-17.
+  const raw = await loadRawCatalog(getFeedDb);
 
   const offersByProduct = new Map<string, any>();
-  offerSnap.forEach((doc: any) => {
-    const offer = doc.data();
+  raw.offers.forEach((doc: any) => {
+    const offer = doc.data;
     if (offer?.productId && !offersByProduct.has(offer.productId)) {
       offersByProduct.set(offer.productId, offer);
     }
@@ -303,8 +301,8 @@ async function loadCollectionProducts(
   const allowedCategories = new Set(collection.categories.map((category) => category.toLowerCase()));
   const products: CollectionProduct[] = [];
 
-  productSnap.forEach((doc: any) => {
-    const product = doc.data();
+  raw.products.forEach((doc: any) => {
+    const product = doc.data;
     const offer = offersByProduct.get(product.id || doc.id);
     const image = Array.isArray(product.images) ? product.images[0] : product.image;
     const price = typeof offer?.price === 'number' ? offer.price : Number(offer?.price);
@@ -605,8 +603,8 @@ export function registerGrowthPageRoutes(app: any, getFeedDb: () => Promise<any>
     res.setHeader(
       'Cache-Control',
       products.length
-        ? 'public, s-maxage=3600, stale-while-revalidate=86400'
-        : 'public, s-maxage=300, stale-while-revalidate=3600'
+        ? 'public, s-maxage=21600, stale-while-revalidate=86400'
+        : 'no-store'
     );
     return res.type('html').send(renderGuide(baseUrl(req), guide, products));
   });
@@ -623,11 +621,16 @@ export function registerGrowthPageRoutes(app: any, getFeedDb: () => Promise<any>
     }
     try {
       const products = await loadCollectionProducts(getFeedDb, collection);
-      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      res.setHeader(
+        'Cache-Control',
+        products.length
+          ? 'public, s-maxage=21600, stale-while-revalidate=86400'
+          : 'no-store'
+      );
       return res.type('html').send(renderCollection(baseUrl(req), collection, products));
     } catch (error) {
       console.error('[COLLECTION PAGE ERROR]', error);
-      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+      res.setHeader('Cache-Control', 'no-store');
       return res.type('html').send(renderCollection(baseUrl(req), collection, []));
     }
   });

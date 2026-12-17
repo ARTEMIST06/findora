@@ -13,6 +13,7 @@ import fs from 'fs';
 // when a request actually arrives.
 import firebaseConfigJson from './firebase-applet-config.json';
 import { registerGrowthPageRoutes } from './growthPagesServer';
+import { loadRawCatalog } from './catalogCache';
 import { registerSeoShellRoutes } from './seoShellServer';
 import { collectionPages, guidePages } from './src/data/growthPages';
 
@@ -268,23 +269,14 @@ export const app = express();
   // listeners client-side and are unaffected.
   app.get('/api/catalog', async (req, res) => {
     try {
-      const db = await getFeedDb();
-      if (!db) {
-        return res.status(500).json({ error: 'Catalog unavailable' });
-      }
-      const { collection, getDocs, query, where } = await import('firebase/firestore');
-      const [prodSnap, offerSnap, storeSnap] = await Promise.all([
-        getDocs(query(collection(db, 'products'), where('published', '==', true))),
-        getDocs(collection(db, 'offers')),
-        getDocs(collection(db, 'stores')),
-      ]);
+      const raw = await loadRawCatalog(getFeedDb);
       // Slim the public payload: at 2,337 products the raw catalogue
       // was 3.17MB (742KB gzipped) that every shopper downloads and
       // parses before products render. Drop fields only Admin uses
       // (Admin reads Firestore directly, never this route) and strip
       // tracking query params from Amazon productUrls (the clean
       // /dp/<ASIN> path is all the storefront fallback needs).
-      const products = prodSnap.docs
+      const products = raw.products
         .map((d: any) => {
           // Lite catalogue: long-form copy (whyFindora alone was
           // 474KB of the payload) only renders on the product detail
@@ -294,7 +286,7 @@ export const app = express();
           const {
             updatedAt, whyFindora, shortDescription, description,
             specifications, pros, cons, ...rest
-          } = d.data() as any;
+          } = d.data as any;
           return {
             ...rest,
             whyFindora: '',
@@ -308,23 +300,24 @@ export const app = express();
         })
         .filter((p: any) => p.published === true);
       const publishedIds = new Set(products.map((p: any) => p.id));
-      const offers = offerSnap.docs
+      const offers = raw.offers
         .map((d: any) => {
-          const { syncStatus, sourceType, productUrl, ...rest } = d.data() as any;
+          const { syncStatus, sourceType, productUrl, ...rest } = d.data as any;
           const cleanUrl =
             typeof productUrl === 'string' ? productUrl.split('?')[0] : productUrl;
           return { ...rest, productUrl: cleanUrl, id: d.id };
         })
         .filter((o: any) => publishedIds.has(o.productId));
-      const stores = storeSnap.docs.map((d: any) => ({ ...(d.data() as any), id: d.id }));
+      const stores = raw.stores.map((d: any) => ({ ...(d.data as any), id: d.id }));
 
       res.setHeader(
         'Cache-Control',
-        'public, max-age=300, s-maxage=7200, stale-while-revalidate=86400',
+        'public, max-age=300, s-maxage=21600, stale-while-revalidate=86400',
       );
       res.json({ products, offers, stores, generatedAt: new Date().toISOString() });
     } catch (e) {
       console.error('Catalog fetch failed:', e);
+      res.setHeader('Cache-Control', 'no-store');
       res.status(500).json({ error: 'Catalog unavailable' });
     }
   });
@@ -706,14 +699,9 @@ Sitemap: ${sitemapUrl}
       const baseUrl = 'https://findora-one.vercel.app';
       const now = new Date().toISOString().split('T')[0];
 
-      const db = await getFeedDb();
-      if (!db) {
-        return res.status(500).type('text/plain').send('Sitemap unavailable');
-      }
-      const { collection, getDocs, query, where } = await import('firebase/firestore');
-      const prodSnap = await getDocs(query(collection(db, 'products'), where('published', '==', true)));
-      const products = prodSnap.docs
-        .map((d: any) => ({ id: d.id, ...(d.data() as any) }))
+      const raw = await loadRawCatalog(getFeedDb);
+      const products = raw.products
+        .map((d: any) => ({ id: d.id, ...(d.data as any) }))
         .filter((p: any) => p.published === true && (p.slug || p.id));
 
       // Slug rule must match slugifyCategoryLabel in src/utils/categories.ts:
@@ -791,10 +779,11 @@ ${allUrls
 </urlset>`;
 
       res.type('application/xml; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400');
       res.send(xml);
     } catch (e: any) {
       console.error('[SITEMAP ERROR]:', e);
+      res.setHeader('Cache-Control', 'no-store');
       res.status(500).type('text/plain').send('Error generating sitemap');
     }
   });
@@ -837,20 +826,12 @@ ${allUrls
 
   app.get('/pinterest-feed.tsv', async (req, res) => {
     try {
-      const db = await getFeedDb();
-      if (!db) {
-        return res.status(500).type('text/plain').send('Catalog feed unavailable');
-      }
-      const { collection, getDocs, query, where } = await import('firebase/firestore');
-      const [prodSnap, offerSnap] = await Promise.all([
-        getDocs(query(collection(db, 'products'), where('published', '==', true))),
-        getDocs(collection(db, 'offers')),
-      ]);
+      const raw = await loadRawCatalog(getFeedDb);
       // Primary offer per product, same rule as the storefront
       // (store.ts: first offer whose productId matches).
       const offersByProduct = new Map<string, any>();
-      offerSnap.forEach((d: any) => {
-        const o = d.data();
+      raw.offers.forEach((d: any) => {
+        const o = d.data;
         if (o?.productId && !offersByProduct.has(o.productId)) {
           offersByProduct.set(o.productId, o);
         }
@@ -858,8 +839,8 @@ ${allUrls
       const baseUrl = 'https://findora-one.vercel.app';
       const rows: string[] = [];
       let skipped = 0;
-      prodSnap.forEach((d: any) => {
-        const p = d.data();
+      raw.products.forEach((d: any) => {
+        const p = d.data;
         const offer = offersByProduct.get(p.id || d.id);
         const img = Array.isArray(p.images) ? p.images[0] : p.image;
         if (
@@ -908,7 +889,7 @@ ${allUrls
       const header = ['id', 'title', 'description', 'link', 'image_link', 'price', 'sale_price', 'availability', 'condition', 'brand', 'product_type', 'additional_image_link'].join('\t');
       console.log(`[PINTEREST FEED] ${rows.length} rows, ${skipped} skipped`);
       res.type('text/tab-separated-values; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=3600');
+      res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=21600, stale-while-revalidate=86400');
       res.send([header, ...rows].join('\n') + '\n');
     } catch (e: any) {
       console.error('[PINTEREST FEED ERROR]:', e);
