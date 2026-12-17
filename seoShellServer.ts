@@ -217,7 +217,7 @@ function slugifyCategory(label: string): string {
 export function registerSeoShellRoutes(app: any) {
   const send = async (res: any, page: SeoPage, status = 200) => {
     const shell = await getShell();
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', status === 200 ? 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' : 'no-store');
     if (!shell) {
       // Never break the app for SEO: fall back to a plain redirect home
       // only if the shell cannot be fetched at all.
